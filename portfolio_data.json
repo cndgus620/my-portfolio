@@ -1,7 +1,7 @@
 {
-  "version": "4.0-pro",
-  "updatedAt": "2026-11-27T20:02:41.534Z",
-  "exchangeRate": 1344,
+  "version": "5.0-suite",
+  "updatedAt": "2026-11-29T13:10:20.112Z",
+  "exchangeRate": 1336,
   "holdings": [
     {
       "category": "미국주식",
@@ -73,9 +73,9 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 162,
-      "avgPrice": 15.94123456790124,
-      "curPrice": 11.99,
+      "shares": 16,
+      "avgPrice": 161.405,
+      "curPrice": 121.3988,
       "currency": "USD",
       "target": 0,
       "note": "분할매수"
@@ -5543,11 +5543,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 25,
+      "shares": 0.296296,
+      "price": 253.125,
       "currency": "USD",
       "rate": 1200,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 25
+        }
+      ]
     },
     {
       "date": "2022-01-11",
@@ -5576,11 +5583,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 23.79,
+      "shares": 0.296296,
+      "price": 240.8738,
       "currency": "USD",
       "rate": 1195.2,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 23.79
+        }
+      ]
     },
     {
       "date": "2022-01-12",
@@ -5609,11 +5623,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 24.03,
+      "shares": 0.296296,
+      "price": 243.3038,
       "currency": "USD",
       "rate": 1189.9,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 24.03
+        }
+      ]
     },
     {
       "date": "2022-01-13",
@@ -5642,11 +5663,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 1,
-      "price": 25.3,
+      "shares": 0.098765,
+      "price": 256.1625,
       "currency": "USD",
       "rate": 1188.2,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 1,
+          "oldPrice": 25.3
+        }
+      ]
     },
     {
       "date": "2022-01-14",
@@ -5675,11 +5703,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 1,
-      "price": 25.54,
+      "shares": 0.098765,
+      "price": 258.5925,
       "currency": "USD",
       "rate": 1187.6,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 1,
+          "oldPrice": 25.54
+        }
+      ]
     },
     {
       "date": "2022-01-17",
@@ -5708,11 +5743,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 23.25,
+      "shares": 0.296296,
+      "price": 235.4063,
       "currency": "USD",
       "rate": 1188.9,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 23.25
+        }
+      ]
     },
     {
       "date": "2022-01-19",
@@ -5741,11 +5783,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 21.85,
+      "shares": 0.296296,
+      "price": 221.2313,
       "currency": "USD",
       "rate": 1190.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 21.85
+        }
+      ]
     },
     {
       "date": "2022-01-21",
@@ -5774,11 +5823,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 20.77,
+      "shares": 0.296296,
+      "price": 210.2963,
       "currency": "USD",
       "rate": 1193.6,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 20.77
+        }
+      ]
     },
     {
       "date": "2022-01-24",
@@ -5807,11 +5863,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 3,
-      "price": 19.44,
+      "shares": 0.296296,
+      "price": 196.83,
       "currency": "USD",
       "rate": 1194.2,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 3,
+          "oldPrice": 19.44
+        }
+      ]
     },
     {
       "date": "2022-01-25",
@@ -5840,11 +5903,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 17.08,
+      "shares": 0.395062,
+      "price": 172.935,
       "currency": "USD",
       "rate": 1197.8,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 17.08
+        }
+      ]
     },
     {
       "date": "2022-01-26",
@@ -5873,11 +5943,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 16.97,
+      "shares": 0.395062,
+      "price": 171.8212,
       "currency": "USD",
       "rate": 1197,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 16.97
+        }
+      ]
     },
     {
       "date": "2022-01-27",
@@ -5906,11 +5983,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 15.49,
+      "shares": 0.395062,
+      "price": 156.8363,
       "currency": "USD",
       "rate": 1202.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 15.49
+        }
+      ]
     },
     {
       "date": "2022-01-28",
@@ -5939,11 +6023,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.48,
+      "shares": 0.493827,
+      "price": 156.735,
       "currency": "USD",
       "rate": 1205.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.48
+        }
+      ]
     },
     {
       "date": "2022-02-03",
@@ -5972,11 +6063,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 14.48,
+      "shares": 0.493827,
+      "price": 146.61,
       "currency": "USD",
       "rate": 1205.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 14.48
+        }
+      ]
     },
     {
       "date": "2022-02-03",
@@ -6016,11 +6114,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.71,
+      "shares": 0.493827,
+      "price": 159.0638,
       "currency": "USD",
       "rate": 1205.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.71
+        }
+      ]
     },
     {
       "date": "2022-02-03",
@@ -6049,11 +6154,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 18.2,
+      "shares": 0.395062,
+      "price": 184.275,
       "currency": "USD",
       "rate": 1205.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 18.2
+        }
+      ]
     },
     {
       "date": "2022-02-03",
@@ -6093,11 +6205,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 18.91,
+      "shares": 0.395062,
+      "price": 191.4638,
       "currency": "USD",
       "rate": 1205.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 18.91
+        }
+      ]
     },
     {
       "date": "2022-02-04",
@@ -6126,11 +6245,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 18.16,
+      "shares": 0.395062,
+      "price": 183.87,
       "currency": "USD",
       "rate": 1199.5,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 18.16
+        }
+      ]
     },
     {
       "date": "2022-02-07",
@@ -6159,11 +6285,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 14.99,
+      "shares": 0.395062,
+      "price": 151.7738,
       "currency": "USD",
       "rate": 1199.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 14.99
+        }
+      ]
     },
     {
       "date": "2022-02-08",
@@ -6192,11 +6325,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.93,
+      "shares": 0.493827,
+      "price": 161.2913,
       "currency": "USD",
       "rate": 1197.8,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.93
+        }
+      ]
     },
     {
       "date": "2022-02-09",
@@ -6225,11 +6365,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.17,
+      "shares": 0.493827,
+      "price": 153.5962,
       "currency": "USD",
       "rate": 1196,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.17
+        }
+      ]
     },
     {
       "date": "2022-02-10",
@@ -6258,11 +6405,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.69,
+      "shares": 0.493827,
+      "price": 158.8613,
       "currency": "USD",
       "rate": 1196,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.69
+        }
+      ]
     },
     {
       "date": "2022-02-11",
@@ -6291,11 +6445,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 17.14,
+      "shares": 0.493827,
+      "price": 173.5425,
       "currency": "USD",
       "rate": 1199.6,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 17.14
+        }
+      ]
     },
     {
       "date": "2022-02-14",
@@ -6324,11 +6485,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 4,
-      "price": 15.91,
+      "shares": 0.395062,
+      "price": 161.0888,
       "currency": "USD",
       "rate": 1198.3,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 4,
+          "oldPrice": 15.91
+        }
+      ]
     },
     {
       "date": "2022-02-15",
@@ -6368,11 +6536,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 14.08,
+      "shares": 0.493827,
+      "price": 142.56,
       "currency": "USD",
       "rate": 1198.5,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 14.08
+        }
+      ]
     },
     {
       "date": "2022-02-16",
@@ -6412,11 +6587,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 14.29,
+      "shares": 0.493827,
+      "price": 144.6863,
       "currency": "USD",
       "rate": 1196.9,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 14.29
+        }
+      ]
     },
     {
       "date": "2022-02-17",
@@ -6456,11 +6638,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.81,
+      "shares": 0.493827,
+      "price": 160.0763,
       "currency": "USD",
       "rate": 1197.1,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.81
+        }
+      ]
     },
     {
       "date": "2022-02-18",
@@ -6500,11 +6689,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 15.32,
+      "shares": 0.493827,
+      "price": 155.115,
       "currency": "USD",
       "rate": 1196.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 15.32
+        }
+      ]
     },
     {
       "date": "2022-02-21",
@@ -6544,11 +6740,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 13.61,
+      "shares": 0.493827,
+      "price": 137.8013,
       "currency": "USD",
       "rate": 1194.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 13.61
+        }
+      ]
     },
     {
       "date": "2022-02-23",
@@ -6588,11 +6791,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 12.88,
+      "shares": 0.493827,
+      "price": 130.41,
       "currency": "USD",
       "rate": 1192.1,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 12.88
+        }
+      ]
     },
     {
       "date": "2022-02-24",
@@ -6632,11 +6842,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 6,
-      "price": 12.34,
+      "shares": 0.592593,
+      "price": 124.9425,
       "currency": "USD",
       "rate": 1199.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 6,
+          "oldPrice": 12.34
+        }
+      ]
     },
     {
       "date": "2022-02-25",
@@ -6676,11 +6893,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 6,
-      "price": 11.16,
+      "shares": 0.592593,
+      "price": 112.995,
       "currency": "USD",
       "rate": 1202.7,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 6,
+          "oldPrice": 11.16
+        }
+      ]
     },
     {
       "date": "2022-02-28",
@@ -6720,11 +6944,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 7,
-      "price": 12.72,
+      "shares": 0.691358,
+      "price": 128.79,
       "currency": "USD",
       "rate": 1205.6,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 7,
+          "oldPrice": 12.72
+        }
+      ]
     },
     {
       "date": "2022-03-02",
@@ -6764,11 +6995,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 6,
-      "price": 14.07,
+      "shares": 0.592593,
+      "price": 142.4588,
       "currency": "USD",
       "rate": 1205.6,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 6,
+          "oldPrice": 14.07
+        }
+      ]
     },
     {
       "date": "2022-03-02",
@@ -6808,11 +7046,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 6,
-      "price": 14.26,
+      "shares": 0.592593,
+      "price": 144.3825,
       "currency": "USD",
       "rate": 1211.5,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 6,
+          "oldPrice": 14.26
+        }
+      ]
     },
     {
       "date": "2022-03-07",
@@ -6852,11 +7097,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 5,
-      "price": 12.9,
+      "shares": 0.493827,
+      "price": 130.6125,
       "currency": "USD",
       "rate": 1225.4,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 5,
+          "oldPrice": 12.9
+        }
+      ]
     },
     {
       "date": "2022-03-08",
@@ -6896,11 +7148,18 @@
       "category": "미국주식",
       "ticker": "BULZ",
       "name": "빅테크 혁신 3X",
-      "shares": 6,
-      "price": 11.99,
+      "shares": 0.592593,
+      "price": 121.3988,
       "currency": "USD",
       "rate": 1234.5,
-      "note": "분할매수"
+      "note": "분할매수",
+      "_splitUndo": [
+        {
+          "id": "sp_1795957818834",
+          "oldShares": 6,
+          "oldPrice": 11.99
+        }
+      ]
     },
     {
       "date": "2022-03-10",
@@ -9154,5 +9413,959 @@
       "rate": 1171.7,
       "note": "FNGU 외화세금출금"
     }
-  ]
+  ],
+  "splits": [
+    {
+      "id": "sp_1795957818834",
+      "date": "2022-10-31",
+      "type": "REVERSE",
+      "ticker": "BULZ",
+      "oldRatio": 162,
+      "newRatio": 16,
+      "factor": 0.09876543209876543,
+      "adjustBuys": true,
+      "adjustedBuysCount": 37,
+      "cashInLieu": 0,
+      "cashDeltaUSD": 0,
+      "currency": "USD",
+      "holdingSnapshot": {
+        "beforeShares": 162,
+        "beforeAvg": 15.94123456790124,
+        "beforeCur": 11.99,
+        "afterShares": 16
+      },
+      "note": "10:1 액면병합"
+    }
+  ],
+  "salaryRecords": [
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 6,
+      "category": "정기급여",
+      "base": 1724120,
+      "extra": 80000,
+      "fixedAllow": 80000,
+      "overtime": 0,
+      "bonus": 0,
+      "gross": 1804120,
+      "deduction": 35250,
+      "net": 1768870,
+      "note": "6월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 7,
+      "category": "정기급여",
+      "base": 4310300,
+      "extra": 981900,
+      "fixedAllow": 200000,
+      "overtime": 281895,
+      "bonus": 500000,
+      "gross": 5292200,
+      "deduction": 903800,
+      "net": 4388400,
+      "note": "7월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2250000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2250000,
+      "gross": 2250000,
+      "deduction": 267750,
+      "net": 1982250,
+      "note": "상반기 성과급"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 8,
+      "category": "정기급여",
+      "base": 4310300,
+      "extra": 1271200,
+      "fixedAllow": 200000,
+      "overtime": 1071200,
+      "bonus": 0,
+      "gross": 5581500,
+      "deduction": 951020,
+      "net": 4630480,
+      "note": "8월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 9,
+      "category": "정기급여",
+      "base": 4338000,
+      "extra": 813640,
+      "fixedAllow": 200000,
+      "overtime": 538878,
+      "bonus": 0,
+      "gross": 5151640,
+      "deduction": 880830,
+      "net": 4270810,
+      "note": "9월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 10,
+      "category": "정기급여",
+      "base": 4338000,
+      "extra": 682150,
+      "fixedAllow": 200000,
+      "overtime": 482154,
+      "bonus": 0,
+      "gross": 5020150,
+      "deduction": 913260,
+      "net": 4106890,
+      "note": "10월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 11,
+      "category": "정기급여",
+      "base": 4338000,
+      "extra": 1292230,
+      "fixedAllow": 200000,
+      "overtime": 742234,
+      "bonus": 350000,
+      "gross": 5630230,
+      "deduction": 975310,
+      "net": 4654920,
+      "note": "11월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 12,
+      "category": "정기급여",
+      "base": 4338000,
+      "extra": 1079220,
+      "fixedAllow": 200000,
+      "overtime": 879222,
+      "bonus": 0,
+      "gross": 5417220,
+      "deduction": 935630,
+      "net": 4481590,
+      "note": "12월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 4338000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 4338000,
+      "gross": 4338000,
+      "deduction": 754810,
+      "net": 3583190,
+      "note": "성과가급"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2023,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 1250000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 1250000,
+      "gross": 1250000,
+      "deduction": 148750,
+      "net": 1101250,
+      "note": "하반기 성과급"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 1,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 1324020,
+      "fixedAllow": 660000,
+      "overtime": 664020,
+      "bonus": 0,
+      "gross": 5883120,
+      "deduction": 1024910,
+      "net": 4858210,
+      "note": "1월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 2,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 1877370,
+      "fixedAllow": 660000,
+      "overtime": 1217370,
+      "bonus": 0,
+      "gross": 6436470,
+      "deduction": 2497110,
+      "net": 3939360,
+      "note": "2월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 3,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 1503300,
+      "fixedAllow": 660000,
+      "overtime": 843305,
+      "bonus": 0,
+      "gross": 6062400,
+      "deduction": 1067030,
+      "net": 4995380,
+      "note": "3월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 4,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 2072460,
+      "fixedAllow": 660000,
+      "overtime": 1412465,
+      "bonus": 0,
+      "gross": 6631560,
+      "deduction": 1319130,
+      "net": 5312440,
+      "note": "4월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 5,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 2082900,
+      "fixedAllow": 660000,
+      "overtime": 1422900,
+      "bonus": 0,
+      "gross": 6642000,
+      "deduction": 1274130,
+      "net": 5367870,
+      "note": "5월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 5,
+      "category": "기타지원금",
+      "base": 0,
+      "extra": 600000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 600000,
+      "gross": 600000,
+      "deduction": 71400,
+      "net": 528600,
+      "note": "가정의달 지원"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 6,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 2657440,
+      "fixedAllow": 660000,
+      "overtime": 1997435,
+      "bonus": 0,
+      "gross": 7216540,
+      "deduction": 1429260,
+      "net": 5787280,
+      "note": "6월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 7,
+      "category": "정기급여",
+      "base": 4559100,
+      "extra": 2308760,
+      "fixedAllow": 660000,
+      "overtime": 1148755,
+      "bonus": 500000,
+      "gross": 6867860,
+      "deduction": 1469080,
+      "net": 5398780,
+      "note": "7월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2500000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2500000,
+      "gross": 2500000,
+      "deduction": 297500,
+      "net": 2202500,
+      "note": "상반기 격려금"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2700000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2700000,
+      "gross": 2700000,
+      "deduction": 321300,
+      "net": 2378700,
+      "note": "상반기 성과급"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 8,
+      "category": "정기급여",
+      "base": 4593300,
+      "extra": 2189030,
+      "fixedAllow": 660000,
+      "overtime": 1230982,
+      "bonus": 0,
+      "gross": 6782330,
+      "deduction": 1348360,
+      "net": 5433970,
+      "note": "8월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 9,
+      "category": "정기급여",
+      "base": 4593300,
+      "extra": 1742320,
+      "fixedAllow": 660000,
+      "overtime": 1082322,
+      "bonus": 0,
+      "gross": 6335620,
+      "deduction": 1496600,
+      "net": 4839020,
+      "note": "9월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 10,
+      "category": "정기급여",
+      "base": 4593300,
+      "extra": 1668150,
+      "fixedAllow": 660000,
+      "overtime": 1008151,
+      "bonus": 0,
+      "gross": 6261450,
+      "deduction": 1524490,
+      "net": 4736960,
+      "note": "10월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 11,
+      "category": "정기급여",
+      "base": 4593300,
+      "extra": 1646660,
+      "fixedAllow": 660000,
+      "overtime": 636660,
+      "bonus": 350000,
+      "gross": 6239960,
+      "deduction": 1203760,
+      "net": 5036200,
+      "note": "11월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 12,
+      "category": "정기급여",
+      "base": 4593300,
+      "extra": 1710490,
+      "fixedAllow": 660000,
+      "overtime": 1050489,
+      "bonus": 0,
+      "gross": 6303790,
+      "deduction": 1350140,
+      "net": 4953650,
+      "note": "12월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 4593300,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 4593300,
+      "gross": 4593300,
+      "deduction": 1001300,
+      "net": 3592000,
+      "note": "성과가급 (B)"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2024,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2500000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2500000,
+      "gross": 2500000,
+      "deduction": 297500,
+      "net": 2202500,
+      "note": "하반기 성과급"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 1,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 1274020,
+      "fixedAllow": 660000,
+      "overtime": 614019,
+      "bonus": 0,
+      "gross": 5959220,
+      "deduction": 1181390,
+      "net": 4777830,
+      "note": "1월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 2,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 1697040,
+      "fixedAllow": 660000,
+      "overtime": 1037040,
+      "bonus": 0,
+      "gross": 6382240,
+      "deduction": 1111800,
+      "net": 5270440,
+      "note": "2월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 3,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 2053520,
+      "fixedAllow": 660000,
+      "overtime": 1393523,
+      "bonus": 0,
+      "gross": 6738720,
+      "deduction": 1316000,
+      "net": 5422720,
+      "note": "3월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 4,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 1956300,
+      "fixedAllow": 660000,
+      "overtime": 1296300,
+      "bonus": 0,
+      "gross": 6641500,
+      "deduction": 1432040,
+      "net": 5209460,
+      "note": "4월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 5,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 2004910,
+      "fixedAllow": 660000,
+      "overtime": 1344912,
+      "bonus": 0,
+      "gross": 6690110,
+      "deduction": 1492400,
+      "net": 5197710,
+      "note": "5월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 5,
+      "category": "기타지원금",
+      "base": 0,
+      "extra": 600000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 600000,
+      "gross": 600000,
+      "deduction": 71400,
+      "net": 528600,
+      "note": "가정의달 지원"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 6,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 1670140,
+      "fixedAllow": 660000,
+      "overtime": 1010142,
+      "bonus": 0,
+      "gross": 6355340,
+      "deduction": 1514800,
+      "net": 4840540,
+      "note": "6월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 7,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 2569730,
+      "fixedAllow": 660000,
+      "overtime": 1409727,
+      "bonus": 500000,
+      "gross": 7254930,
+      "deduction": 1596190,
+      "net": 5658740,
+      "note": "7월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2500000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2500000,
+      "gross": 2500000,
+      "deduction": 297500,
+      "net": 2202500,
+      "note": "상반기 격려금"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 8,
+      "category": "정기급여",
+      "base": 4685200,
+      "extra": 1540510,
+      "fixedAllow": 660000,
+      "overtime": 880512,
+      "bonus": 0,
+      "gross": 6225710,
+      "deduction": 1332460,
+      "net": 4893250,
+      "note": "8월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 9,
+      "category": "정기급여",
+      "base": 4717500,
+      "extra": 2556450,
+      "fixedAllow": 660000,
+      "overtime": 1367945,
+      "bonus": 0,
+      "gross": 7273950,
+      "deduction": 1830580,
+      "net": 5443370,
+      "note": "9월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 10,
+      "category": "정기급여",
+      "base": 4717500,
+      "extra": 1772040,
+      "fixedAllow": 660000,
+      "overtime": 1112039,
+      "bonus": 0,
+      "gross": 6489540,
+      "deduction": 1482490,
+      "net": 5007050,
+      "note": "10월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 11,
+      "category": "정기급여",
+      "base": 4717500,
+      "extra": 2400300,
+      "fixedAllow": 660000,
+      "overtime": 1390299,
+      "bonus": 350000,
+      "gross": 7117800,
+      "deduction": 1560020,
+      "net": 5557780,
+      "note": "11월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 12,
+      "category": "정기급여",
+      "base": 4717500,
+      "extra": 1360660,
+      "fixedAllow": 660000,
+      "overtime": 700655,
+      "bonus": 0,
+      "gross": 6078160,
+      "deduction": 1467050,
+      "net": 4611100,
+      "note": "12월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 14152500,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 14152500,
+      "gross": 14152500,
+      "deduction": 3085230,
+      "net": 11067300,
+      "note": "성과가급 (S)"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2025,
+      "month": 12,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2300000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2300000,
+      "gross": 2300000,
+      "deduction": 273700,
+      "net": 2026300,
+      "note": "하반기 격려금"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 1,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 1760540,
+      "fixedAllow": 700000,
+      "overtime": 1060545,
+      "bonus": 0,
+      "gross": 6666740,
+      "deduction": 1466960,
+      "net": 5199780,
+      "note": "1월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 2,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 1380100,
+      "fixedAllow": 700000,
+      "overtime": 680096,
+      "bonus": 0,
+      "gross": 6286300,
+      "deduction": 772260,
+      "net": 5514040,
+      "note": "2월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 3,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 1702250,
+      "fixedAllow": 700000,
+      "overtime": 1002247,
+      "bonus": 0,
+      "gross": 6608450,
+      "deduction": 1451460,
+      "net": 5156990,
+      "note": "3월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 4,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 2632900,
+      "fixedAllow": 700000,
+      "overtime": 1932899,
+      "bonus": 0,
+      "gross": 7539100,
+      "deduction": 2218370,
+      "net": 5320730,
+      "note": "4월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 5,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 2000420,
+      "fixedAllow": 700000,
+      "overtime": 1300415,
+      "bonus": 0,
+      "gross": 6906620,
+      "deduction": 1645120,
+      "net": 5261500,
+      "note": "5월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 5,
+      "category": "기타지원금",
+      "base": 0,
+      "extra": 600000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 600000,
+      "gross": 600000,
+      "deduction": 71400,
+      "net": 528600,
+      "note": "가정의달 지원"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 6,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 2473660,
+      "fixedAllow": 700000,
+      "overtime": 1473660,
+      "bonus": 0,
+      "gross": 7379860,
+      "deduction": 1617670,
+      "net": 5762190,
+      "note": "6월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 7,
+      "category": "정기급여",
+      "base": 4906200,
+      "extra": 2876260,
+      "fixedAllow": 700000,
+      "overtime": 1676256,
+      "bonus": 500000,
+      "gross": 7782460,
+      "deduction": 1722740,
+      "net": 6059720,
+      "note": "7월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 2000000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 2000000,
+      "gross": 2000000,
+      "deduction": 238000,
+      "net": 1762000,
+      "note": "특별 격려금"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 7,
+      "category": "성과급/격려금",
+      "base": 0,
+      "extra": 500000,
+      "fixedAllow": 0,
+      "overtime": 0,
+      "bonus": 500000,
+      "gross": 500000,
+      "deduction": 59500,
+      "net": 440500,
+      "note": "무분규 교섭 타결 격려금"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 8,
+      "category": "정기급여",
+      "base": 4943000,
+      "extra": 2286630,
+      "fixedAllow": 700000,
+      "overtime": 1272728,
+      "bonus": 0,
+      "gross": 7229630,
+      "deduction": 1727950,
+      "net": 5501680,
+      "note": "8월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 9,
+      "category": "정기급여",
+      "base": 4943000,
+      "extra": 2969510,
+      "fixedAllow": 700000,
+      "overtime": 2269516,
+      "bonus": 0,
+      "gross": 7912510,
+      "deduction": 2026340,
+      "net": 5886170,
+      "note": "9월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 10,
+      "category": "정기급여",
+      "base": 4943000,
+      "extra": 2585140,
+      "fixedAllow": 700000,
+      "overtime": 1885136,
+      "bonus": 0,
+      "gross": 7528140,
+      "deduction": 1755580,
+      "net": 5772560,
+      "note": "10월 급여"
+    },
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "year": 2026,
+      "month": 11,
+      "category": "정기급여",
+      "base": 4943000,
+      "extra": 6809100,
+      "fixedAllow": 700000,
+      "overtime": 1759050,
+      "bonus": 4350000,
+      "gross": 11752100,
+      "deduction": 3412880,
+      "net": 8339170,
+      "note": "11월 급여"
+    }
+  ],
+  "careerSteps": [
+    {
+      "company": "HL클레무브",
+      "rank": "선임연구원",
+      "startYear": 2023,
+      "endYear": 2026,
+      "eventType": "이직",
+      "avgAnnual": 94658060,
+      "baseAnnual": 56351600,
+      "note": "HL클레무브 입사 (2024~2025 연평균 · 직급 수정 가능)"
+    }
+  ],
+  "careerConfig": {
+    "currentCompany": "HL클레무브",
+    "joinDate": "2023-06-19",
+    "manualBasePay": 0
+  }
 }
