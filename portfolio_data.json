@@ -1,6 +1,6 @@
 {
   "version": "5.0-suite",
-  "updatedAt": "2026-11-29T13:17:40.017Z",
+  "updatedAt": "2026-11-29T13:18:05.148Z",
   "exchangeRate": 1336,
   "holdings": [
     {
@@ -109,6 +109,17 @@
       "shares": 9,
       "avgPrice": 61200,
       "curPrice": 61200,
+      "currency": "KRW",
+      "target": 0,
+      "note": "분할매수"
+    },
+    {
+      "category": "국내주식",
+      "ticker": "TS트릴리온",
+      "name": "국내주식",
+      "shares": 846,
+      "avgPrice": 1280,
+      "curPrice": 1280,
       "currency": "KRW",
       "target": 0,
       "note": "분할매수"
@@ -3639,7 +3650,7 @@
       "date": "2021-07-19",
       "category": "국내주식",
       "ticker": "TS트릴리온",
-      "name": "T",
+      "name": "국내주식",
       "shares": 846,
       "price": 1280,
       "currency": "KRW",
