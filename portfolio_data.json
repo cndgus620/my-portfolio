@@ -1,6 +1,6 @@
 {
-  "version": "5.0-suite",
-  "updatedAt": "2026-11-29T13:18:05.148Z",
+  "version": "5.2-suite",
+  "updatedAt": "2026-11-29T14:27:06.883Z",
   "exchangeRate": 1336,
   "holdings": [
     {
@@ -63,8 +63,8 @@
       "ticker": "CASH",
       "name": "전략 대기 현금",
       "shares": 1,
-      "avgPrice": 1157.499255952381,
-      "curPrice": 1157.499255952381,
+      "avgPrice": 1162.1092559523809,
+      "curPrice": 1162.1092559523809,
       "currency": "USD",
       "target": 30,
       "note": "💵 예수금 및 CMA-RP 총알"
@@ -9122,6 +9122,18 @@
       "price": 10.5
     },
     {
+      "date": "2022-10-31",
+      "ticker": "BULZ",
+      "shares": 0,
+      "price": 4.61,
+      "currency": "USD",
+      "rate": 1428.4,
+      "gross": 6585,
+      "net": 6585,
+      "note": "[액면병합 강제매각 $4.61] 10:1 액면병합",
+      "_splitId": "sp_1795957818834"
+    },
+    {
       "date": "2025-08-05",
       "ticker": "GDXU",
       "gross": 172773,
@@ -9436,8 +9448,8 @@
       "factor": 0.09876543209876543,
       "adjustBuys": true,
       "adjustedBuysCount": 37,
-      "cashInLieu": 0,
-      "cashDeltaUSD": 0,
+      "cashInLieu": 4.61,
+      "cashDeltaUSD": 4.61,
       "currency": "USD",
       "holdingSnapshot": {
         "beforeShares": 162,
@@ -9445,7 +9457,10 @@
         "beforeCur": 11.99,
         "afterShares": 16
       },
-      "note": "10:1 액면병합"
+      "note": "10:1 액면병합",
+      "realizedCreated": true,
+      "fracShares": 0,
+      "splitRate": 1428.4
     }
   ],
   "salaryRecords": [
