@@ -1,6 +1,6 @@
 {
   "version": "5.0-suite",
-  "updatedAt": "2026-11-29T13:17:14.217Z",
+  "updatedAt": "2026-11-29T13:17:40.017Z",
   "exchangeRate": 1336,
   "holdings": [
     {
@@ -105,7 +105,7 @@
     {
       "category": "국내주식",
       "ticker": "삼성전자",
-      "name": "ㅅ",
+      "name": "005930",
       "shares": 9,
       "avgPrice": 61200,
       "curPrice": 61200,
@@ -7198,7 +7198,7 @@
       "date": "2022-08-18",
       "category": "국내주식",
       "ticker": "삼성전자",
-      "name": "ㅅ",
+      "name": "005930",
       "shares": 9,
       "price": 61200,
       "currency": "KRW",
