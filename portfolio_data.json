@@ -1,6 +1,6 @@
 {
   "version": "5.0-suite",
-  "updatedAt": "2026-11-29T13:10:20.112Z",
+  "updatedAt": "2026-11-29T13:17:14.217Z",
   "exchangeRate": 1336,
   "holdings": [
     {
@@ -9377,11 +9377,11 @@
     {
       "date": "2022-11-15",
       "ticker": "삼성전자",
-      "name": "ㅅ",
+      "name": "005930",
       "currency": "KRW",
       "amount": 0,
       "tax": 0,
-      "rate": 3249,
+      "rate": 1,
       "note": "배당금 입금"
     }
   ],
