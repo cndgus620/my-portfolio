@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T13:43:40.421Z",
+  "updatedAt": "2026-11-30T13:47:06.041Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -40,7 +40,7 @@
       "category": "미국주식",
       "ticker": "GDXU",
       "name": "금광 3X",
-      "shares": 26,
+      "shares": 20,
       "avgPrice": 19.633576850873112,
       "curPrice": 165.77,
       "currency": "USD",
@@ -10634,11 +10634,15 @@
       "price": 117
     },
     {
-      "date": "2025-10-16",
+      "date": "2025-10-20",
       "ticker": "GDXU",
-      "gross": 651323,
-      "net": 647758,
-      "note": "🎯 금광 3X 2차 익절"
+      "shares": 6,
+      "gross": 2195670,
+      "net": 2195670,
+      "note": "🎯 금광 3X 2차 익절",
+      "currency": "USD",
+      "rate": 1419.5,
+      "price": 270
     },
     {
       "date": "2025-10-28",
