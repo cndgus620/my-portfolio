@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T15:43:21.899Z",
+  "updatedAt": "2026-11-30T15:44:12.587Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -77,17 +77,6 @@
       "avgPrice": 105.4986,
       "curPrice": 65.1457,
       "currency": "USD",
-      "target": 0,
-      "note": "분할매수"
-    },
-    {
-      "category": "국내주식",
-      "ticker": "삼성전자",
-      "name": "005930",
-      "shares": 5,
-      "avgPrice": 61200,
-      "curPrice": 61200,
-      "currency": "KRW",
       "target": 0,
       "note": "분할매수"
     },
@@ -10961,11 +10950,15 @@
       "price": 63
     },
     {
-      "date": "2026-05-06",
-      "ticker": "005930(삼성전자)",
-      "gross": 1167495,
-      "net": 991350,
-      "note": "🇰🇷 국내주식 삼성전자 2차 익절 (2026 결산)"
+      "date": "2026-05-08",
+      "ticker": "삼성전자",
+      "shares": 5,
+      "gross": 994000,
+      "net": 994000,
+      "note": "🇰🇷 국내주식 삼성전자 2차 익절 (2026 결산)",
+      "currency": "KRW",
+      "rate": 1,
+      "price": 260000
     }
   ],
   "deposits": [
