@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T13:00:06.633Z",
+  "updatedAt": "2026-11-30T13:02:41.852Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -63,8 +63,8 @@
       "ticker": "CASH",
       "name": "전략 대기 현금",
       "shares": 1,
-      "avgPrice": 1240.1111571724305,
-      "curPrice": 1240.1111571724305,
+      "avgPrice": 1240.119403049492,
+      "curPrice": 1240.119403049492,
       "currency": "USD",
       "target": 30,
       "note": "💵 예수금 및 CMA-RP 총알"
@@ -10776,6 +10776,13 @@
       "type": "DEPOSIT",
       "currency": "KRW",
       "amount": 4,
+      "note": "예탁금 이용료"
+    },
+    {
+      "date": "2024-07-14",
+      "type": "DEPOSIT",
+      "currency": "KRW",
+      "amount": 11,
       "note": "예탁금 이용료"
     },
     {
