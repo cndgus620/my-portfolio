@@ -1,13 +1,13 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T13:52:23.306Z",
+  "updatedAt": "2026-11-30T15:08:07.698Z",
   "exchangeRate": 1334,
   "holdings": [
     {
       "category": "미국주식",
       "ticker": "LABU",
       "name": "바이오 3X",
-      "shares": 20,
+      "shares": 13,
       "avgPrice": 2068.247,
       "curPrice": 2148.7516,
       "currency": "USD",
@@ -10654,6 +10654,17 @@
       "currency": "USD",
       "rate": 1433,
       "price": 120
+    },
+    {
+      "date": "2025-12-05",
+      "ticker": "LABU",
+      "shares": 7,
+      "gross": -2902085,
+      "net": -2902085,
+      "note": "수익실현",
+      "currency": "USD",
+      "rate": 1471.5,
+      "price": 160
     },
     {
       "date": "2025-12-22",
