@@ -1,6 +1,6 @@
 {
   "version": "5.2-suite",
-  "updatedAt": "2026-11-30T11:43:34.345Z",
+  "updatedAt": "2026-11-30T11:44:25.521Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -63,8 +63,8 @@
       "ticker": "CASH",
       "name": "전략 대기 현금",
       "shares": 1,
-      "avgPrice": 1167.9011421799257,
-      "curPrice": 1167.9011421799257,
+      "avgPrice": 1170.3366744138089,
+      "curPrice": 1170.3366744138089,
       "currency": "USD",
       "target": 30,
       "note": "💵 예수금 및 CMA-RP 총알"
@@ -9425,6 +9425,16 @@
       "amount": 3.43,
       "tax": 0,
       "rate": 1301.1,
+      "note": "배당금 입금"
+    },
+    {
+      "date": "2023-04-14",
+      "ticker": "삼성전자",
+      "name": "005930",
+      "currency": "KRW",
+      "amount": 3249,
+      "tax": 0,
+      "rate": 1,
       "note": "배당금 입금"
     }
   ],
