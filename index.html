@@ -168,6 +168,7 @@
           <button onclick="openTaxModal()" class="whitespace-nowrap px-3 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold rounded-xl border border-zinc-700/90 text-xs flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-file-invoice-dollar text-rose-400"></i> 세금 출금/환급</button>
           <button onclick="openDepositModal()" class="whitespace-nowrap px-3 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold rounded-xl border border-zinc-700/90 text-xs flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-wallet text-emerald-400"></i> 현금 입출금</button>
           <button onclick="openSplitModal()" class="whitespace-nowrap px-3 py-2 bg-zinc-900 hover:bg-zinc-800 text-white font-bold rounded-xl border border-purple-400/40 text-xs flex items-center gap-1.5 transition active:scale-95"><i class="fa-solid fa-code-merge text-purple-400"></i> 액면병합/분할</button>
+          <button onclick="openLedgerSyncModal()" class="whitespace-nowrap px-3 py-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 font-extrabold rounded-xl border border-sky-400/40 text-xs flex items-center gap-1.5 transition active:scale-95" title="전체 거래 장부 기준으로 보유수량·평단가·현금(CASH)·실현손익을 시계열 재동기화합니다"><i class="fa-solid fa-arrows-rotate"></i> 장부 동기화</button>
         </div>
       </section>
 
@@ -272,11 +273,12 @@
       <!-- 7대 투자 장부 (보유 · 입출금 · 매수 · 매도 · 배당 · 세금 출금/환급 · 액면병합/분할) -->
       <div id="viewLedgersSection" class="space-y-5">
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
-          <section onclick="openFullHistoryModal('holdings')" class="custom-card interactive-card rounded-2xl p-5 flex flex-col justify-between" title="클릭 시 전체 보유 잔고 팝업이 열립니다">
+          <section onclick="openFullHistoryModal('holdings')" class="custom-card interactive-card rounded-2xl p-5 flex flex-col justify-between" title="클릭 시 전체 보유 잔고 및 현재가 편집 팝업이 열립니다">
             <div>
-              <div class="flex flex-wrap justify-between items-center gap-3 mb-3.5">
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-3.5">
                 <h3 class="text-sm lg:text-base font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-slate-200"></i> 현재 보유 자산 잔고</h3>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="event.stopPropagation(); openLedgerSyncModal()" class="px-2 py-0.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 rounded-lg text-[11px] font-bold transition" title="거래 장부 기준으로 수량·평단가·현금(CASH)을 즉시 재계산합니다">🔄 동기화</button>
                   <button onclick="event.stopPropagation(); openSplitModal()" class="px-2 py-0.5 bg-zinc-800 hover:bg-zinc-700 text-purple-300 border border-purple-400/30 rounded-lg text-[11px] font-bold transition">🔀 병합/분할</button>
                   <span class="text-[11px] font-num font-bold text-zinc-300 bg-zinc-900 border border-zinc-800 px-2.5 py-0.5 rounded-lg flex items-center gap-1.5">
                     <span>평가: <strong id="holdingHeaderTotalKRW" class="text-white font-bold sensitive-amt">₩0</strong></span><span class="text-zinc-600">|</span><span id="holdingHeaderTotalRate" class="text-sky-400 font-bold">+0.00%</span>
@@ -294,7 +296,7 @@
                 </table>
               </div>
             </div>
-            <div class="pt-3 border-t border-zinc-800/80 mt-3 flex items-center justify-between text-[11px] text-zinc-500"><span>👆 클릭 시 전체보기 팝업이 열립니다</span><span class="text-slate-200 font-medium">전체보기 <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+            <div class="pt-3 border-t border-zinc-800/80 mt-3 flex items-center justify-between text-[11px] text-zinc-500"><span>👆 클릭 시 전체보기 및 현재가 직접 수정이 가능합니다</span><span class="text-slate-200 font-medium">전체보기 <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
           </section>
 
           <section onclick="openFullHistoryModal('deposits')" class="custom-card interactive-card rounded-2xl p-5 flex flex-col justify-between" title="클릭 시 전체 입출금 내역이 열립니다">
@@ -353,7 +355,7 @@
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs zebra-table">
-                  <thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold uppercase tracking-wider text-[11px]"><th class="py-2.5 px-1.5 whitespace-nowrap">매도일자</th><th class="py-2.5 px-1.5 whitespace-nowrap">종목</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">수량</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">매매손익</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">확정손익</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">누적손익</th><th class="py-2.5 px-1.5 whitespace-nowrap">비고</th><th class="py-2.5 px-1.5 text-center whitespace-nowrap">수정 / 삭제</th></tr></thead>
+                  <thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold uppercase tracking-wider text-[11px]"><th class="py-2.5 px-1.5 whitespace-nowrap">매도일자</th><th class="py-2.5 px-1.5 whitespace-nowrap">종목</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">수량</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">매도금액(₩)</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">확정손익</th><th class="py-2.5 px-1.5 text-right whitespace-nowrap">누적손익</th><th class="py-2.5 px-1.5 whitespace-nowrap">비고</th><th class="py-2.5 px-1.5 text-center whitespace-nowrap">수정 / 삭제</th></tr></thead>
                   <tbody id="realizedTableBody" class="divide-y divide-zinc-800/50 font-num text-[11px]"></tbody>
                 </table>
               </div>
@@ -409,7 +411,7 @@
           </section>
         </div>
 
-        <!-- 🌟 [제7장부] 액면병합 / 분할 이력 장부 (수정 ✏️ & 원상 복구 ↩️ 완비) 🌟 -->
+        <!-- [제7장부] 액면병합 / 분할 이력 장부 -->
         <section onclick="openFullHistoryModal('splits')" class="custom-card interactive-card rounded-2xl p-5 flex flex-col justify-between" title="클릭 시 전체 액면병합/분할 이력 팝업이 열립니다">
           <div>
             <div class="flex flex-wrap justify-between items-center gap-3 mb-3.5">
@@ -418,7 +420,7 @@
             </div>
             <div onclick="event.stopPropagation()" class="flex flex-wrap items-center gap-2 mb-3 bg-zinc-950/80 p-2 rounded-xl border border-zinc-800 text-xs">
               <select id="splitsTickerFilter" onchange="renderSplitsOnly()" class="bg-zinc-800 text-slate-200 border border-zinc-700 rounded-lg px-2 py-1.5 text-xs focus:outline-none cursor-pointer"><option value="ALL">🔍 모든 종목 보기</option></select>
-              <div class="flex-1 min-w-[160px] flex items-center gap-1.5 bg-zinc-900 px-2.5 py-1.5 rounded-lg border border-zinc-800"><i class="fa-solid fa-magnifying-glass text-slate-400"></i><input type="text" id="splitsSearchInput" oninput="renderSplitsOnly()" placeholder="종목·비고·비율 검색 (예: BULZ, 10:1)" class="w-full bg-transparent text-white focus:outline-none"></div>
+              <div class="flex-1 min-w-[160px] flex items-center gap-1.5 bg-zinc-900 px-2.5 py-1.5 rounded-lg border border-zinc-800"><i class="fa-solid fa-magnifying-glass text-slate-400"></i><input type="text" id="splitsSearchInput" oninput="renderSplitsOnly()" placeholder="종목·비고·비율 검색 (예: SOXS, BULZ, 10:1)" class="w-full bg-transparent text-white focus:outline-none"></div>
               <span id="splitsFilterResultBadge" class="text-[11px] text-purple-300 font-num font-bold px-1 sensitive-amt"></span>
             </div>
             <div class="overflow-x-auto">
@@ -591,13 +593,51 @@
   <div id="fullHistoryModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md hidden p-4">
     <div class="custom-card p-6 rounded-2xl w-full max-w-5xl border border-slate-300/40 shadow-2xl flex flex-col max-h-[85vh]">
       <div class="flex justify-between items-center pb-4 border-b border-zinc-800">
-        <div><h3 id="fullModalTitle" class="text-base font-black text-white">전체 거래 이력</h3><p class="text-xs text-zinc-400 mt-0.5">최신순으로 정렬된 전체 기록입니다 (연필 아이콘으로 바로 편집 가능)</p></div>
+        <div><h3 id="fullModalTitle" class="text-base font-black text-white">전체 거래 이력</h3><p id="fullModalSub" class="text-xs text-zinc-400 mt-0.5">최신순으로 정렬된 전체 기록입니다 (연필 아이콘으로 바로 편집 가능)</p></div>
         <button onclick="closeModal('fullHistoryModal')" class="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="flex-1 overflow-y-auto mt-4 pr-1" id="fullModalContentArea"></div>
       <div class="pt-4 border-t border-zinc-800 flex justify-between items-center text-xs text-zinc-400">
         <span id="fullModalCountText">총 0건 기록</span>
         <button onclick="closeModal('fullHistoryModal')" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white font-bold rounded-xl">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 🌟 [신설] 1클릭 장부 기준 시계열 동기화 팝업 (방식 B) 🌟 ================= -->
+  <div id="ledgerSyncModal" class="fixed inset-0 z-[66] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4">
+    <div class="custom-card p-6 rounded-2xl w-full max-w-2xl border border-sky-400/40 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center pb-3.5 border-b border-zinc-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-300 text-base"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <div>
+            <h3 class="text-base font-black text-white">전체 거래 장부 시계열 재동기화 (방식 B)</h3>
+            <p class="text-[11px] text-slate-400">매수 · 매도 · 액면병합 · 입출금 · 배당 · 세금 전체를 날짜순으로 정밀 재계산합니다</p>
+          </div>
+        </div>
+        <button onclick="closeModal('ledgerSyncModal')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="space-y-2.5 mt-4 text-xs">
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 cursor-pointer hover:border-zinc-700">
+          <input type="checkbox" id="syncApplyHoldings" checked onchange="updateLedgerSyncPreview()" class="mt-0.5 accent-sky-400 w-4 h-4 rounded cursor-pointer">
+          <div><span class="font-bold text-white block">1. 현재 보유 잔고 수량 &amp; 시계열 평단가 재동기화</span><span class="text-[11px] text-zinc-400">전량 매도·강제매각 완료 종목(예: TS트릴리온)을 0주로 정리하고, 기존 현재가는 안전하게 유지합니다</span></div>
+        </label>
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 cursor-pointer hover:border-zinc-700">
+          <input type="checkbox" id="syncApplyCash" checked onchange="updateLedgerSyncPreview()" class="mt-0.5 accent-emerald-400 w-4 h-4 rounded cursor-pointer">
+          <div><span class="font-bold text-white block">2. 대기 현금(CASH) 방식 B 현금흐름 기준 재계산</span><span class="text-[11px] text-zinc-400">순입금 − 총매수 + 총매도대금 + 배당금 + 세금(환급−출금) + 병합 강제매각대금으로 자동 산출합니다</span></div>
+        </label>
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 cursor-pointer hover:border-zinc-700">
+          <input type="checkbox" id="syncApplyRealized" checked onchange="updateLedgerSyncPreview()" class="mt-0.5 accent-amber-400 w-4 h-4 rounded cursor-pointer">
+          <div><span class="font-bold text-white block">3. 과거 매도 기록 실현손익 시계열 이동평균법 교정</span><span class="text-[11px] text-zinc-400">매도 단가가 기록된 매도 건의 원가를 당시 실제 보유 평단가로 다시 계산해 가짜 적자 버그를 바로잡습니다</span></div>
+        </label>
+      </div>
+
+      <div id="ledgerSyncPreviewArea" class="flex-1 overflow-y-auto mt-3.5 p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 text-xs space-y-3 min-h-[160px] max-h-[320px]"></div>
+
+      <div class="pt-4 mt-4 border-t border-zinc-800 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal('ledgerSyncModal')" class="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold rounded-xl text-xs">취소</button>
+        <button type="button" onclick="executeLedgerSync()" class="px-5 py-2.5 bg-gradient-to-r from-sky-400 via-cyan-300 to-slate-200 text-black font-black rounded-xl hover:from-sky-300 hover:to-white transition shadow-lg shadow-sky-500/20 text-xs">선택 항목 일괄 재동기화 적용 🚀</button>
       </div>
     </div>
   </div>
@@ -631,7 +671,8 @@
           <input type="text" inputmode="decimal" id="buyRate" placeholder="예: 1,133.5" class="comma-number-input w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-num">
         </div>
         <div><label class="block text-zinc-400 mb-1 font-semibold">매매 전략 / 비고</label><input type="text" id="buyNote" value="분할매수" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white"></div>
-        <button type="submit" id="buySubmitBtn" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition mt-2 shadow-lg shadow-white/15">매수 장부 &amp; 포트폴리오에 반영하기 💾</button>
+        <p class="text-[10px] text-zinc-400">💵 매수 금액만큼 대기 현금(CASH)에서 자동 차감되고 보유 잔고가 시계열 반영됩니다</p>
+        <button type="submit" id="buySubmitBtn" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition mt-2 shadow-lg shadow-white/15">매수 장부 반영 &amp; 현금(CASH) 차감 💾</button>
       </form>
     </div>
   </div>
@@ -651,13 +692,13 @@
         <div><label class="block text-zinc-400 mb-1 font-semibold">매도 수량 (보유 잔고 자동 차감 📉)</label><input type="text" inputmode="decimal" id="sellShares" oninput="updateSellAutoCalc()" placeholder="예: 15 또는 2" required class="comma-number-input w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-num"></div>
         <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-calculator text-sky-400"></i> 단가·환율 입력 시 손익 자동계산 ⚡</span>
+            <span class="text-[11px] font-bold text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-calculator text-sky-400"></i> 매도대금 &amp; 시계열 평단가 자동계산 ⚡</span>
             <div class="inline-flex rounded-md bg-zinc-950 p-0.5 border border-zinc-800 text-[10px]"><button type="button" id="btnSellUSD" onclick="setSellCurrency('USD')" class="px-2 py-0.5 rounded font-bold bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black transition">USD $</button><button type="button" id="btnSellKRW" onclick="setSellCurrency('KRW')" class="px-2 py-0.5 rounded font-medium text-zinc-400 hover:text-white transition">KRW ₩</button></div>
             <input type="hidden" id="sellCurrency" value="USD">
           </div>
-          <div id="sellAvgCostBadge" class="text-[11px] text-zinc-400 font-num bg-zinc-950/70 border border-zinc-800/80 rounded-lg px-2.5 py-1.5 leading-snug">💡 종목과 매도일을 입력하면 당시 매입평단가를 자동으로 찾아 계산합니다</div>
+          <div id="sellAvgCostBadge" class="text-[11px] text-zinc-400 font-num bg-zinc-950/70 border border-zinc-800/80 rounded-lg px-2.5 py-1.5 leading-snug">💡 종목과 매도일을 입력하면 매도 당시 보유 중이던 시계열 평단가로 정확히 계산합니다</div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="block text-zinc-400 mb-1 text-[11px] font-semibold" id="sellPriceLabel">매도 단가 ($ 달러 · 선택)</label><input type="text" inputmode="decimal" id="sellPrice" oninput="updateSellAutoCalc()" placeholder="예: 45.20" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
+            <div><label class="block text-zinc-400 mb-1 text-[11px] font-semibold" id="sellPriceLabel">매도 단가 ($ 달러)</label><input type="text" inputmode="decimal" id="sellPrice" oninput="updateSellAutoCalc()" placeholder="예: 45.20" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
             <div id="sellRateWrapper">
               <label class="block text-zinc-400 mb-1 text-[11px] font-semibold flex items-center justify-between gap-1">
                 <span>당시 환율</span>
@@ -673,7 +714,8 @@
           <div><label class="block text-zinc-400 mb-1 font-semibold">최종 실현손익 (원화 ₩)</label><input type="text" inputmode="numeric" id="sellNetProfit" placeholder="자동계산 또는 직접입력" required class="comma-number-input w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-num"></div>
         </div>
         <div><label class="block text-zinc-400 mb-1 font-semibold">매도 사유 / 코멘트</label><input type="text" id="sellNote" value="수익실현" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white"></div>
-        <button type="submit" id="sellSubmitBtn" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition mt-2 shadow-lg shadow-white/15">실현손익 장부에 저장 &amp; 수량 차감 💰</button>
+        <p class="text-[10px] text-emerald-300/90">💵 매도 대금(수량×단가)은 대기 현금(CASH)으로 자동 입금되며, 보유 수량이 차감됩니다</p>
+        <button type="submit" id="sellSubmitBtn" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition mt-2 shadow-lg shadow-white/15">실현손익 저장 &amp; 매도대금 CASH 입금 💰</button>
       </form>
     </div>
   </div>
@@ -713,7 +755,7 @@
     </div>
   </div>
 
-  <!-- ================= 🌟 모달 4. 외화 세금 출금 / 환급 기록 및 수정 🌟 ================= -->
+  <!-- ================= 모달 4. 외화 세금 출금 / 환급 기록 및 수정 ================= -->
   <div id="taxModal" class="fixed inset-0 z-[65] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4">
     <div class="custom-card p-6 rounded-2xl w-full max-w-md border border-zinc-700 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4">
@@ -779,55 +821,59 @@
     </div>
   </div>
 
-  <!-- ================= 모달 6-A. 액면병합 / 분할 신규 적용 & 강제 매각대금 정산 ================= -->
+  <!-- ================= 🌟 모달 6-A. 액면병합 / 분할 (변경 주수 0 전량 강제매각 완벽 허용) 🌟 ================= -->
   <div id="splitModal" class="fixed inset-0 z-[65] flex items-center justify-center bg-black/85 backdrop-blur-sm hidden p-4">
     <div class="custom-card p-6 rounded-2xl w-full max-w-lg border border-purple-400/35 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-4 pb-3 border-b border-zinc-800">
-        <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-purple-300 text-base"><i class="fa-solid fa-code-merge"></i></div><div><h3 class="text-base font-black text-white">액면병합 / 분할 &amp; 강제 매각대금 관리</h3><p class="text-[11px] text-slate-400">수량·평단가 조정과 단주 강제 매각대금(현금입금 + 실현손익)을 한 번에 처리합니다</p></div></div>
+        <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-purple-300 text-base"><i class="fa-solid fa-code-merge"></i></div><div><h3 class="text-base font-black text-white">액면병합 / 분할 &amp; 강제 매각대금 관리</h3><p class="text-[11px] text-slate-400">비율 병합·분할은 물론, 변경 주수 0(전량 단주 강제매각)까지 한 번에 처리합니다</p></div></div>
         <button onclick="closeModal('splitModal')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <form onsubmit="handleSplitSubmit(event)" class="space-y-3 text-xs font-medium">
         <div>
           <label class="block text-zinc-400 mb-1 font-semibold">유형 선택</label>
-          <div class="grid grid-cols-2 gap-2"><button type="button" id="btnSplitReverse" onclick="setSplitType('REVERSE')" class="py-2.5 rounded-lg font-extrabold border border-purple-400 bg-purple-500/20 text-purple-200 transition">📉 액면병합 (예: 10주 ➜ 1주)</button><button type="button" id="btnSplitForward" onclick="setSplitType('FORWARD')" class="py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition">📈 액면분할 (예: 1주 ➜ 2주)</button></div>
+          <div class="grid grid-cols-2 gap-2"><button type="button" id="btnSplitReverse" onclick="setSplitType('REVERSE')" class="py-2.5 rounded-lg font-extrabold border border-purple-400 bg-purple-500/20 text-purple-200 transition">📉 액면병합 (예: 10주 ➜ 1주 · 0주)</button><button type="button" id="btnSplitForward" onclick="setSplitType('FORWARD')" class="py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition">📈 액면분할 (예: 1주 ➜ 2주)</button></div>
           <input type="hidden" id="splitType" value="REVERSE">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block text-zinc-400 mb-1 font-semibold">기준 일자 (효력 발생일)</label><input type="date" id="splitDate" onchange="handleTxDateChange('split'); updateSplitPreview()" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-num"></div>
-          <div><label class="block text-zinc-400 mb-1 font-semibold">종목 (Ticker / 종목명)</label><input type="text" id="splitTicker" autocomplete="off" spellcheck="false" placeholder="예: BULZ, LABU, TQQQ" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-semibold"></div>
+          <div><label class="block text-zinc-400 mb-1 font-semibold">종목 (Ticker / 종목명)</label><input type="text" id="splitTicker" autocomplete="off" spellcheck="false" placeholder="예: SOXS, BULZ, LABU" required class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white font-semibold"></div>
         </div>
         <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-2.5">
-          <div class="flex items-center justify-between"><span class="text-[11px] font-bold text-slate-200">비율 설정 (기존 ➜ 변경)</span><span class="text-[10px] text-zinc-400" id="splitRatioHint">예: 10 : 1 (수량 1/10, 단가 10배)</span></div>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold text-slate-200">비율 / 수량 설정 (기존 ➜ 변경)</span>
+            <button type="button" onclick="setSplitFullCashout()" class="px-2 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold transition">⚡ 0주 전량 강제매각 세팅</button>
+          </div>
           <div class="grid grid-cols-11 items-center gap-2">
             <div class="col-span-5"><label class="block text-[10px] text-zinc-400 mb-1">기존 주수</label><input type="number" step="any" min="0.0001" id="splitOldRatio" value="10" oninput="updateSplitPreview()" required class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num text-center font-bold"></div>
             <div class="col-span-1 text-center text-purple-300 font-black pt-4">➜</div>
-            <div class="col-span-5"><label class="block text-[10px] text-zinc-400 mb-1">변경 주수</label><input type="number" step="any" min="0.0001" id="splitNewRatio" value="1" oninput="updateSplitPreview()" required class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num text-center font-bold"></div>
+            <div class="col-span-5"><label class="block text-[10px] text-zinc-400 mb-1">변경 주수 (0 허용 ⚡)</label><input type="number" step="any" min="0" id="splitNewRatio" value="1" oninput="updateSplitPreview()" required class="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num text-center font-bold"></div>
           </div>
+          <span class="text-[10px] text-zinc-400 block" id="splitRatioHint">예: 10 : 1 (수량 1/10, 단가 10배) · 병합 후 0주 전량 매각 시 변경 주수에 0 입력</span>
           <div id="splitPreviewBox" class="text-[11px] text-zinc-400 font-num bg-zinc-950/80 border border-zinc-800 rounded-lg p-2.5 leading-relaxed">💡 종목과 비율을 입력하면 변경될 수량과 단주 강제매각 결과를 미리 보여드립니다</div>
         </div>
 
         <div class="p-3 rounded-xl bg-amber-950/15 border border-amber-400/30 space-y-2.5">
           <div class="flex items-center justify-between"><span class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1.5"><i class="fa-solid fa-hand-holding-dollar"></i> 액면병합 단주 강제 매각대금 (Cash-in-Lieu · 선택)</span></div>
           <div class="grid grid-cols-2 gap-2.5">
-            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold" id="splitCashLabel">강제 매각대금 ($ USD)</label><input type="text" inputmode="decimal" id="splitCashInLieu" oninput="updateSplitPreview()" placeholder="예: 4.61 (미발생 시 비움)" class="comma-number-input w-full bg-zinc-950 border border-amber-400/40 rounded-lg p-2 text-white font-num font-bold"></div>
-            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold">매각 단주 수량 (병합 후 기준)</label><input type="text" inputmode="decimal" id="splitFracShares" oninput="updateSplitPreview(true)" placeholder="예: 0.2 (자동 산출)" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
+            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold" id="splitCashLabel">강제 매각대금 ($ USD)</label><input type="text" inputmode="decimal" id="splitCashInLieu" oninput="updateSplitPreview()" placeholder="예: 35.82 (미발생 시 비움)" class="comma-number-input w-full bg-zinc-950 border border-amber-400/40 rounded-lg p-2 text-white font-num font-bold"></div>
+            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold" id="splitFracLabel">매각 단주 수량</label><input type="text" inputmode="decimal" id="splitFracShares" oninput="updateSplitPreview(true)" placeholder="예: 0.2 또는 7 (자동 산출)" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
           </div>
           <div id="splitRateWrapper">
             <label class="block text-zinc-400 mb-1 text-[11px] font-semibold flex items-center justify-between gap-2">
               <span>병합 당시 적용 환율 (원/달러)</span>
               <span class="inline-flex items-center gap-1"><span id="splitRateBadge" class="text-[10px] text-sky-400 font-normal"></span><button type="button" onclick="handleTxDateChange('split', true)" title="당시 환율 다시 조회" class="text-[10px] text-zinc-400 hover:text-white px-1">🔄</button></span>
             </label>
-            <input type="text" inputmode="decimal" id="splitRate" oninput="updateSplitPreview()" placeholder="예: 1,424" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num">
+            <input type="text" inputmode="decimal" id="splitRate" oninput="updateSplitPreview()" placeholder="예: 1,492.2" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num">
           </div>
           <label class="flex items-center gap-2 text-[11px] text-zinc-200 cursor-pointer pt-0.5"><input type="checkbox" id="splitRecordRealized" checked onchange="toggleSplitRealizedBox()" class="accent-amber-400 w-3.5 h-3.5 rounded cursor-pointer"><span class="font-bold">강제 매각대금 손익을 <strong class="text-sky-400">실현손익 확정 장부</strong>에도 자동 반영 (권장 ⭐)</span></label>
           <div id="splitRealizedWrap" class="pt-1">
             <label class="block text-zinc-400 mb-1 text-[11px] font-semibold flex items-center justify-between gap-1"><span>강제 매각 실현손익 (원화 ₩ · 수정 가능)</span><span id="splitRealizedHint" class="text-[10px] text-zinc-400 font-num"></span></label>
-            <input type="text" inputmode="numeric" id="splitRealizedProfit" oninput="this.dataset.manualEdit = this.value.trim() ? '1' : '0'" placeholder="매각대금 입력 시 자동 계산 (또는 직접입력)" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-sky-300 font-num font-bold">
+            <input type="text" inputmode="numeric" id="splitRealizedProfit" oninput="this.dataset.manualEdit = this.value.trim() ? '1' : '0'" placeholder="매각대금 입력 시 시계열 원가로 자동 계산" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-sky-300 font-num font-bold">
           </div>
         </div>
 
-        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-900/70 border border-zinc-800 cursor-pointer"><input type="checkbox" id="splitAdjustBuys" checked onchange="updateSplitPreview()" class="mt-0.5 accent-purple-400 w-4 h-4 rounded cursor-pointer"><div class="text-[11px] leading-snug"><span class="font-bold text-white block">기준일 이전 매수 장부도 비율대로 일괄 보정 (권장 ⭐)</span><span class="text-zinc-400">과거 매수 수량·단가를 현재 주가 기준으로 통일합니다</span></div></label>
-        <div><label class="block text-zinc-400 mb-1 font-semibold">비고 / 메모</label><input type="text" id="splitNote" placeholder="예: 10:1 액면병합 및 단주 $4.61 강제매각" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white"></div>
+        <label id="splitAdjustBuysLabel" class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-900/70 border border-zinc-800 cursor-pointer"><input type="checkbox" id="splitAdjustBuys" checked onchange="updateSplitPreview()" class="mt-0.5 accent-purple-400 w-4 h-4 rounded cursor-pointer"><div class="text-[11px] leading-snug"><span class="font-bold text-white block">기준일 이전 매수 장부도 비율대로 일괄 보정 (권장 ⭐)</span><span class="text-zinc-400">0주 전량 강제매각 시에는 과거 매수 장부 원본을 보존합니다</span></div></label>
+        <div><label class="block text-zinc-400 mb-1 font-semibold">비고 / 메모</label><input type="text" id="splitNote" placeholder="예: SOXS 7주 ➜ 0주 전량 강제매각 ($35.82)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white"></div>
         <button type="submit" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition shadow-lg shadow-white/15">액면병합 / 분할 &amp; 강제매각 반영 저장 🔀</button>
       </form>
       <div class="mt-5 pt-4 border-t border-zinc-800">
@@ -850,7 +896,7 @@
         <div class="p-3 rounded-xl bg-amber-950/15 border border-amber-400/30 space-y-2.5">
           <div class="grid grid-cols-2 gap-2.5">
             <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold" id="editSplitCashLabel">강제 매각대금 ($ USD)</label><input type="text" inputmode="decimal" id="editSplitCashInLieu" oninput="updateSplitEditAutoProfit()" placeholder="0" class="comma-number-input w-full bg-zinc-950 border border-amber-400/40 rounded-lg p-2 text-white font-num font-bold"></div>
-            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold">매각 단주 수량</label><input type="text" inputmode="decimal" id="editSplitFracShares" oninput="updateSplitEditAutoProfit()" placeholder="예: 0.2" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
+            <div><label class="block text-zinc-300 mb-1 text-[11px] font-semibold">매각 단주 수량</label><input type="text" inputmode="decimal" id="editSplitFracShares" oninput="updateSplitEditAutoProfit()" placeholder="예: 0.2 또는 7" class="comma-number-input w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white font-num"></div>
           </div>
           <div id="editSplitRateWrapper">
             <label class="block text-zinc-400 mb-1 text-[11px] font-semibold flex items-center justify-between gap-2">
@@ -866,7 +912,7 @@
           </div>
         </div>
         <div><label class="block text-zinc-400 mb-1 font-semibold">비고 / 메모</label><input type="text" id="editSplitNote" placeholder="메모를 입력해 주세요" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg p-2.5 text-white"></div>
-        <p class="text-[10px] text-zinc-400 leading-relaxed">💡 강제 매각대금 금액을 변경하면 <strong class="text-emerald-300">대기 현금(CASH)</strong>과 <strong class="text-sky-300">실현손익 장부</strong>의 차액이 자동으로 재계산됩니다. (비율 자체를 바꾸시려면 되돌리기 후 재등록해 주세요)</p>
+        <p class="text-[10px] text-zinc-400 leading-relaxed">💡 강제 매각대금 금액을 변경하면 <strong class="text-emerald-300">대기 현금(CASH)</strong>과 <strong class="text-sky-300">실현손익 장부</strong>의 차액이 자동으로 재계산됩니다.</p>
         <button type="submit" class="w-full py-3 bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black font-black rounded-xl hover:from-white hover:to-slate-200 transition shadow-lg shadow-white/15">수정 내용 저장 &amp; 자동 재계산 ✨</button>
       </form>
     </div>
@@ -999,7 +1045,7 @@
     </div>
   </div>
   <!-- ========== [코드 2/4 끝 - 이 줄 바로 아래에 3/4 이어붙이기] ========== -->
-  <!-- ================= 🌟 [코드 3/4] 데이터 · 공통 · 3중 환율 · 클라우드 · 모달 · 액면병합 🌟 ================= -->
+  <!-- ================= 🌟 [코드 3/4] 데이터 · 시계열 엔진 · 장부 동기화 · 3중 환율 · 클라우드 · 액면병합(0주 지원) 🌟 ================= -->
   <script>
     const MASTER_PIN = "5929";
     let editState = { type: null, index: null };
@@ -1134,7 +1180,7 @@
 
     const TICKER_COLOR_MAP = {
       'TQQQ':'#38bdf8','GDXU':'#fbbf24','TECL':'#8b5cf6','005930':'#14b8a6','005930(삼성전자)':'#14b8a6','삼성전자':'#14b8a6','삼성전자우':'#14b8a6',
-      'FNGU':'#f97316','ERX':'#10b981','ERY':'#ef4444','SOXL':'#06b6d4','LABU':'#f43f5e','WEBL':'#a855f7','NAIL':'#e11d48','BNKU':'#2563eb',
+      'FNGU':'#f97316','ERX':'#10b981','ERY':'#ef4444','SOXL':'#06b6d4','SOXS':'#3b82f6','LABU':'#f43f5e','WEBL':'#a855f7','NAIL':'#e11d48','BNKU':'#2563eb',
       'WANT':'#ec4899','RETL':'#84cc16','DPST':'#6366f1','CURE':'#14b8a6','DFEN':'#64748b','HIBL':'#f59e0b','DRN':'#10b981','BULZ':'#f97316','BITX':'#eab308','BTC':'#eab308','CASH':'#94a3b8'
     };
     const TICKER_NAME_MAP = {
@@ -1155,6 +1201,12 @@
       '삼성전자':{name:'005930',category:'국내주식',curr:'KRW'},'삼성전자우':{name:'005935',category:'국내주식',curr:'KRW'},'000660':{name:'SK하이닉스',category:'국내주식',curr:'KRW'},
       'SK하이닉스':{name:'000660',category:'국내주식',curr:'KRW'},'현대차':{name:'005380',category:'국내주식',curr:'KRW'},'기아':{name:'000270',category:'국내주식',curr:'KRW'},
       '네이버':{name:'035420',category:'국내주식',curr:'KRW'},'카카오':{name:'035720',category:'국내주식',curr:'KRW'}
+    };
+    const CANONICAL_ALIAS_MAP = {
+      '005930':'삼성전자','005930(삼성전자)':'삼성전자','삼성전자':'삼성전자',
+      '005935':'삼성전자우','삼성전자우':'삼성전자우',
+      '000660':'SK하이닉스','SK하이닉스':'SK하이닉스',
+      '005380':'현대차','현대차':'현대차','000270':'기아','기아':'기아'
     };
 
     /* 2. LocalStorage & 공통 유틸 */
@@ -1185,16 +1237,25 @@
     function fmtComma(v) { if (v===null||v===undefined||v==='') return ''; const n=toNum(v,0), parts=String(Math.abs(n)).split('.'); parts[0]=Number(parts[0]).toLocaleString('ko-KR'); return (n<0?'-':'')+parts.join('.'); }
     function getCurrentRate() { const el = document.getElementById('usdExchangeRate'); return el ? (parseFloat(el.value) || 1343) : 1343; }
     function normalizeTickerValue(v) { const r=(v||'').trim(); return !r?'':(/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(r)?r:r.toUpperCase()); }
+    function getCanonicalTickerKey(v) {
+      const n = normalizeTickerValue(v);
+      if (!n) return '';
+      if (CANONICAL_ALIAS_MAP[n]) return CANONICAL_ALIAS_MAP[n];
+      const m = n.match(/^\d{6}\(([^)]+)\)$/);
+      if (m && m[1]) return normalizeTickerValue(m[1]);
+      const base = n.split('(')[0].trim();
+      return CANONICAL_ALIAS_MAP[base] || base;
+    }
+    function isSameTicker(a, b) { const ka = getCanonicalTickerKey(a), kb = getCanonicalTickerKey(b); return Boolean(ka && kb && ka === kb); }
     function formatTickerWithDesc(t, d) { const a=(t||'').trim(), b=(d||'').trim(); return (!b||b===a||a.includes(b)||b.includes(a))?`<span class="font-bold text-white">${escapeHTML(a)}</span>`:`<span class="font-bold text-white">${escapeHTML(a)}</span> <span class="text-zinc-500 font-normal text-[10px]">(${escapeHTML(b)})</span>`; }
     function getTickerColor(t) {
-      const r=(t||'').trim(), u=r.toUpperCase(), b=u.split('(')[0].trim();
+      const r=(t||'').trim(), u=r.toUpperCase(), b=getCanonicalTickerKey(r);
       if (TICKER_COLOR_MAP[r]) return TICKER_COLOR_MAP[r]; if (TICKER_COLOR_MAP[u]) return TICKER_COLOR_MAP[u]; if (TICKER_COLOR_MAP[b]) return TICKER_COLOR_MAP[b];
       const pal=['#38bdf8','#fbbf24','#a855f7','#14b8a6','#f97316','#10b981','#06b6d4','#f43f5e','#ec4899','#6366f1'];
       let h=0; for(let i=0;i<u.length;i++) h=u.charCodeAt(i)+((h<<5)-h); return pal[Math.abs(h)%pal.length];
     }
     function getTickerDotHTML(t) { const c=getTickerColor(t); return `<span class="ticker-dot" style="background-color:${c}; box-shadow:0 0 6px ${c}80;"></span>`; }
 
-    /* 🌟 외화 세금 출금/환급 공용 판별 & 부호 계산 헬퍼 🌟 */
     function isTaxRefund(t) { return Boolean(t && t.type === 'REFUND'); }
     function getTaxSignedKRW(t, fallbackRate = getCurrentRate()) {
       const amt = Math.abs(toNum(t?.amount, 0));
@@ -1206,7 +1267,6 @@
       const usd = t?.currency === 'USD' ? amt : amt / fallbackRate;
       return isTaxRefund(t) ? usd : -usd;
     }
-
     function getActionButtonsHTML(type, idx, sp = true) {
       const s = sp ? 'event.stopPropagation(); ' : '';
       return `<div class="inline-flex items-center justify-center gap-1.5"><button type="button" onclick="${s}triggerEdit('${type}',${idx})" title="수정" class="btn-row-edit"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg></button><button type="button" onclick="${s}triggerDelete('${type}',${idx})" title="삭제" class="btn-row-del"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg></button></div>`;
@@ -1215,6 +1275,257 @@
     function closeModal(id) { const m=document.getElementById(id); if(m) m.classList.add('hidden'); if(id==='fullHistoryModal') activeFullModalType=null; }
     function getDarkGlassTooltip() { return { backgroundColor:'rgba(15,15,19,0.94)', titleColor:'#f8fafc', bodyColor:'#cbd5e1', borderColor:'rgba(226,232,240,0.28)', borderWidth:1, padding:10, cornerRadius:10, displayColors:true, boxPadding:4 }; }
     function createVerticalGradient(ctx, t, b, h=260) { const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,t); g.addColorStop(1,b); return g; }
+
+    /* ================= 🌟 2-B. 시계열 이동평균법 & 방식 B 장부 동기화 핵심 엔진 🌟 ================= */
+    function computeChronologicalLedger(opts = {}) {
+      const rateNow = getCurrentRate();
+      const excludeSellIdx = opts.excludeSellIdx !== undefined ? opts.excludeSellIdx : -1;
+      const stopBeforeDate = opts.stopBeforeDate || null;
+      const events = [];
+
+      /* 1) 매수 이벤트: _splitUndo가 있으면 최초 원본 수량·단가로 복원해 시계열 순서대로 병합 반영 */
+      (buyList || []).forEach((b, idx) => {
+        if (!b || toNum(b.shares) <= 0) return;
+        const origShares = Array.isArray(b._splitUndo) && b._splitUndo.length > 0 ? toNum(b._splitUndo[0].oldShares) : toNum(b.shares);
+        const origPrice = Array.isArray(b._splitUndo) && b._splitUndo.length > 0 ? toNum(b._splitUndo[0].oldPrice) : toNum(b.price);
+        events.push({ kind: 'BUY', order: 0, date: b.date || '1970-01-01', idx, data: b, shares: origShares, price: origPrice });
+      });
+
+      /* 2) 액면병합/분할 이벤트 (0주 전량 강제매각 포함) */
+      (splitList || []).forEach((s, idx) => {
+        if (!s) return;
+        events.push({ kind: 'SPLIT', order: 1, date: s.date || '1970-01-01', idx, data: s });
+      });
+
+      /* 3) 매도 이벤트 */
+      (realizedList || []).forEach((r, idx) => {
+        if (!r || idx === excludeSellIdx) return;
+        events.push({ kind: 'SELL', order: 2, date: r.date || '1970-01-01', idx, data: r });
+      });
+
+      events.sort((a, b) => a.date.localeCompare(b.date) || (a.order - b.order) || (a.idx - b.idx));
+
+      const positions = {};
+      const sellSnapshots = {};
+
+      const ensurePos = (key, sample) => {
+        if (!positions[key]) {
+          const meta = TICKER_NAME_MAP[key] || TICKER_NAME_MAP[normalizeTickerValue(sample.ticker)] || null;
+          const curr = sample.currency || meta?.curr || detectTickerCurrency(sample.ticker);
+          const cat = sample.category || meta?.category || (curr === 'KRW' ? '국내주식' : '미국주식');
+          positions[key] = {
+            key, ticker: normalizeTickerValue(sample.ticker) || key, name: (sample.name || meta?.name || key),
+            category: cat, currency: curr, shares: 0, costNative: 0, costKRW: 0, lastBuyPrice: 0, buyCount: 0
+          };
+        }
+        return positions[key];
+      };
+
+      for (const ev of events) {
+        if (stopBeforeDate && ev.date > stopBeforeDate) break;
+        const key = getCanonicalTickerKey(ev.data.ticker);
+        if (!key || key === 'CASH') continue;
+        const pos = ensurePos(key, ev.data);
+
+        if (ev.kind === 'BUY') {
+          const s = ev.shares, p = ev.price, u = (ev.data.currency || pos.currency) === 'USD';
+          const r = u ? toNum(ev.data.rate, rateNow) : 1;
+          pos.shares = Number((pos.shares + s).toFixed(6));
+          pos.costNative += s * p;
+          pos.costKRW += u ? (s * p * r) : (s * p);
+          pos.lastBuyPrice = toNum(ev.data.price, p);
+          pos.currency = ev.data.currency || pos.currency;
+          if (ev.data.category) pos.category = ev.data.category;
+          if (ev.data.name) pos.name = ev.data.name;
+          pos.ticker = normalizeTickerValue(ev.data.ticker) || pos.ticker;
+          pos.buyCount++;
+        } else if (ev.kind === 'SPLIT') {
+          const s = ev.data, oR = toNum(s.oldRatio, 0), nR = toNum(s.newRatio, 0);
+          const isFull = s.isFullCashout || (s.type === 'REVERSE' && nR === 0);
+          if (isFull) {
+            pos.shares = 0; pos.costNative = 0; pos.costKRW = 0;
+          } else if (oR > 0 && nR > 0) {
+            const factor = nR / oR;
+            const rawNew = pos.shares * factor;
+            const frac = toNum(s.fracShares, 0);
+            if (s.type === 'REVERSE' && (frac > 0 || toNum(s.cashInLieu) > 0) && rawNew > 0) {
+              const cut = frac > 0 ? Math.min(rawNew, frac) : Math.max(0, rawNew - Math.floor(rawNew));
+              const kept = Math.max(0, Number((rawNew - cut).toFixed(6)));
+              const ratio = rawNew > 0 ? kept / rawNew : 0;
+              pos.shares = kept;
+              pos.costNative = kept <= 1e-6 ? 0 : pos.costNative * ratio;
+              pos.costKRW = kept <= 1e-6 ? 0 : pos.costKRW * ratio;
+            } else {
+              pos.shares = Number(rawNew.toFixed(6));
+            }
+          }
+        } else if (ev.kind === 'SELL') {
+          const r = ev.data;
+          const avgNative = pos.shares > 1e-6 ? pos.costNative / pos.shares : 0;
+          const avgKRW = pos.shares > 1e-6 ? pos.costKRW / pos.shares : 0;
+          const sellSh = toNum(r.shares, 0);
+          const rCurr = r.currency || pos.currency || detectTickerCurrency(r.ticker);
+          const rRate = rCurr === 'USD' ? toNum(r.rate, rateNow) : 1;
+          const rPrice = toNum(r.price, 0);
+          const rFee = toNum(r.fee, 0);
+
+          let proceedsKRW = 0, recomputedGross = null, recomputedNet = null;
+          if (r._splitId) {
+            const sp = (splitList || []).find(x => x.id === r._splitId);
+            if (sp && toNum(sp.cashInLieu) > 0) {
+              proceedsKRW = (sp.currency === 'KRW') ? toNum(sp.cashInLieu) : toNum(sp.cashInLieu) * toNum(sp.splitRate, rateNow);
+            } else if (rPrice > 0 && sellSh > 0) {
+              proceedsKRW = rCurr === 'USD' ? sellSh * rPrice * rRate : sellSh * rPrice;
+            } else {
+              proceedsKRW = Math.max(0, toNum(r.net));
+            }
+          } else {
+            if (rPrice > 0 && sellSh > 0) {
+              proceedsKRW = rCurr === 'USD' ? sellSh * rPrice * rRate : sellSh * rPrice;
+              if (avgKRW > 0) {
+                recomputedGross = Math.round(proceedsKRW - sellSh * avgKRW);
+                recomputedNet = Math.round(recomputedGross - rFee);
+              }
+            } else {
+              const estCost = sellSh > 0 && avgKRW > 0 ? sellSh * avgKRW : 0;
+              proceedsKRW = Math.max(0, estCost + toNum(r.net));
+            }
+            if (sellSh > 0 && pos.shares > 1e-6) {
+              const ratioSold = Math.min(1, sellSh / pos.shares);
+              const nextSh = Math.max(0, Number((pos.shares - sellSh).toFixed(6)));
+              pos.shares = nextSh <= 1e-5 ? 0 : nextSh;
+              pos.costNative = pos.shares === 0 ? 0 : pos.costNative * (1 - ratioSold);
+              pos.costKRW = pos.shares === 0 ? 0 : pos.costKRW * (1 - ratioSold);
+            }
+          }
+          sellSnapshots[ev.idx] = {
+            avgNative, avgKRW, heldBefore: pos.shares + (r._splitId ? 0 : sellSh),
+            proceedsKRW: Math.round(proceedsKRW), recomputedGross, recomputedNet, hasExplicitPrice: (rPrice > 0 && sellSh > 0)
+          };
+        }
+      }
+
+      /* 4) 방식 B 현금흐름 기준 CASH 정밀 산출 (KRW & USD) */
+      let cashKRW = 0;
+      (depositList || []).forEach(d => cashKRW += d.currency === 'KRW' ? toNum(d.amount) : toNum(d.amount) * rateNow);
+      (buyList || []).forEach(b => {
+        const os = Array.isArray(b._splitUndo) && b._splitUndo.length > 0 ? toNum(b._splitUndo[0].oldShares) : toNum(b.shares);
+        const op = Array.isArray(b._splitUndo) && b._splitUndo.length > 0 ? toNum(b._splitUndo[0].oldPrice) : toNum(b.price);
+        cashKRW -= b.currency === 'USD' ? os * op * toNum(b.rate, rateNow) : os * op;
+      });
+      (realizedList || []).forEach((r, idx) => {
+        if (r._splitId) return;
+        const snap = sellSnapshots[idx];
+        const fee = toNum(r.fee, 0);
+        cashKRW += (snap ? snap.proceedsKRW : Math.max(0, toNum(r.net))) - fee;
+      });
+      (dividendList || []).forEach(v => cashKRW += v.currency === 'KRW' ? toNum(v.amount) : toNum(v.amount) * toNum(v.rate, rateNow));
+      (taxList || []).forEach(t => cashKRW += getTaxSignedKRW(t, rateNow));
+      (splitList || []).forEach(s => {
+        if (toNum(s.cashInLieu) > 0) cashKRW += s.currency === 'KRW' ? toNum(s.cashInLieu) : toNum(s.cashInLieu) * toNum(s.splitRate, rateNow);
+      });
+
+      return { positions, sellSnapshots, cashKRW: Math.max(0, Math.round(cashKRW)), cashUSD: Math.max(0, Number((cashKRW / rateNow).toFixed(2))) };
+    }
+
+    function openLedgerSyncModal() { updateLedgerSyncPreview(); openModal('ledgerSyncModal'); }
+    function updateLedgerSyncPreview() {
+      const area = document.getElementById('ledgerSyncPreviewArea'); if (!area) return;
+      const doH = document.getElementById('syncApplyHoldings')?.checked;
+      const doC = document.getElementById('syncApplyCash')?.checked;
+      const doR = document.getElementById('syncApplyRealized')?.checked;
+      const sim = computeChronologicalLedger(), rate = getCurrentRate();
+      const activePos = Object.values(sim.positions).filter(p => p.shares > 1e-5);
+      const zeroedOut = holdings.filter(h => h.ticker !== 'CASH' && !activePos.some(p => isSameTicker(p.ticker, h.ticker)));
+      const oldCash = holdings.find(h => h.ticker === 'CASH');
+      const oldCashUSD = oldCash ? toNum(oldCash.curPrice) : 0;
+
+      const fixableSells = [];
+      (realizedList || []).forEach((r, idx) => {
+        const sn = sim.sellSnapshots[idx];
+        if (!r._splitId && sn && sn.hasExplicitPrice && sn.recomputedNet !== null && Math.abs(sn.recomputedNet - toNum(r.net)) >= 100) {
+          fixableSells.push({ r, idx, oldNet: toNum(r.net), newNet: sn.recomputedNet, avgKRW: sn.avgKRW });
+        }
+      });
+
+      const sections = [];
+      if (doH) {
+        sections.push(`<div>
+          <div class="text-[11px] font-extrabold text-sky-300 mb-1.5">📦 보유 잔고 재동기화 결과 (실제 보유 ${activePos.length}종목${zeroedOut.length ? ` · 0주 정리 ${zeroedOut.length}종목` : ''})</div>
+          ${zeroedOut.length ? `<div class="mb-2 p-2 rounded-lg bg-rose-950/30 border border-rose-500/30 text-[11px] text-rose-200">🧹 전량 매도/청산 완료 자동 제거: <strong>${zeroedOut.map(h => `${escapeHTML(h.ticker)}(${toNum(h.shares)}주➜0주)`).join(', ')}</strong></div>` : ''}
+          <div class="space-y-1 max-h-36 overflow-y-auto pr-1">${activePos.map(p => {
+            const oldH = holdings.find(h => isSameTicker(h.ticker, p.ticker));
+            const avg = p.shares > 0 ? p.costNative / p.shares : 0;
+            const fp = v => p.currency === 'USD' ? '$' + v.toFixed(2) : '₩' + Math.round(v).toLocaleString();
+            const oldTxt = oldH ? `${toNum(oldH.shares).toLocaleString()}주 (${fp(toNum(oldH.avgPrice))})` : '신규';
+            return `<div class="flex items-center justify-between text-[11px] py-1 px-2 rounded bg-zinc-900/80 border border-zinc-800/80 font-num"><span class="font-bold text-white">${escapeHTML(p.ticker)}</span><span class="text-zinc-400">${oldTxt} ➜ <strong class="text-sky-300">${Number(p.shares.toFixed(4)).toLocaleString()}주 (${fp(avg)})</strong></span></div>`;
+          }).join('') || '<div class="text-zinc-500">보유 종목 없음</div>'}</div>
+        </div>`);
+      }
+      if (doC) {
+        sections.push(`<div class="p-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/30 flex items-center justify-between text-[11px] font-num">
+          <span class="font-bold text-emerald-300">💵 대기 현금(CASH) 방식 B 재산출</span>
+          <span><span class="text-zinc-400">$${oldCashUSD.toFixed(2)}</span> ➜ <strong class="text-emerald-300">$${sim.cashUSD.toFixed(2)} (₩${sim.cashKRW.toLocaleString()})</strong></span>
+        </div>`);
+      }
+      if (doR) {
+        sections.push(`<div>
+          <div class="text-[11px] font-extrabold text-amber-300 mb-1.5">🎯 과거 매도 손익 시계열 교정 대상 (${fixableSells.length}건)</div>
+          ${fixableSells.length ? `<div class="space-y-1 max-h-28 overflow-y-auto pr-1">${fixableSells.map(x => `<div class="flex items-center justify-between text-[11px] py-1 px-2 rounded bg-zinc-900/80 border border-zinc-800/80 font-num"><span>${escapeHTML(x.r.date)} <strong>${escapeHTML(x.r.ticker)}</strong></span><span><span class="${x.oldNet>=0?'text-zinc-400':'text-rose-400'}">${x.oldNet>=0?'+':''}₩${Math.round(x.oldNet).toLocaleString()}</span> ➜ <strong class="${x.newNet>=0?'text-sky-400':'text-rose-400'}">${x.newNet>=0?'+':''}₩${Math.round(x.newNet).toLocaleString()}</strong></span></div>`).join('')}</div>` : `<div class="text-[11px] text-zinc-500">매도 단가가 기록된 건 중 추가 교정이 필요한 내역이 없습니다 ✨</div>`}
+        </div>`);
+      }
+      area.innerHTML = sections.length ? sections.join('') : '<div class="text-center text-zinc-500 py-8">적용할 항목을 1개 이상 선택해 주세요</div>';
+    }
+    function executeLedgerSync() {
+      const doH = document.getElementById('syncApplyHoldings')?.checked;
+      const doC = document.getElementById('syncApplyCash')?.checked;
+      const doR = document.getElementById('syncApplyRealized')?.checked;
+      if (!doH && !doC && !doR) return;
+      const sim = computeChronologicalLedger();
+      let fixedSellCount = 0;
+
+      if (doR) {
+        realizedList.forEach((r, idx) => {
+          const sn = sim.sellSnapshots[idx];
+          if (!r._splitId && sn && sn.hasExplicitPrice && sn.recomputedNet !== null && Math.abs(sn.recomputedNet - toNum(r.net)) >= 100) {
+            r.gross = sn.recomputedGross; r.net = sn.recomputedNet; fixedSellCount++;
+          }
+        });
+      }
+      if (doH) {
+        const oldHoldingsMap = {};
+        holdings.forEach(h => { if (h.ticker !== 'CASH') oldHoldingsMap[getCanonicalTickerKey(h.ticker)] = h; });
+        const oldCash = holdings.find(h => h.ticker === 'CASH') || { category: '현금', ticker: 'CASH', name: '전략 대기 현금', shares: 1, avgPrice: 0, curPrice: 0, currency: 'USD', target: 30, note: '예수금 및 CMA' };
+        const nextHoldings = Object.values(sim.positions).filter(p => p.shares > 1e-5).map(p => {
+          const prev = oldHoldingsMap[p.key];
+          const avg = Number((p.costNative / p.shares).toFixed(4));
+          const curP = (prev && toNum(prev.curPrice) > 0) ? toNum(prev.curPrice) : (p.lastBuyPrice > 0 ? p.lastBuyPrice : avg);
+          const tMap = { 'TQQQ': 40, 'SOXL': 30 };
+          return {
+            category: prev?.category || p.category,
+            ticker: prev?.ticker || p.ticker,
+            name: prev?.name || p.name,
+            shares: Number(p.shares.toFixed(6)),
+            avgPrice: avg,
+            curPrice: curP,
+            currency: p.currency,
+            target: prev?.target !== undefined ? prev.target : (tMap[p.key] || 0),
+            note: prev?.note || '장부 동기화 반영'
+          };
+        });
+        nextHoldings.push(oldCash);
+        holdings = nextHoldings;
+      }
+      if (doC) {
+        let cashH = holdings.find(h => h.ticker === 'CASH');
+        if (!cashH) { cashH = { category: '현금', ticker: 'CASH', name: '전략 대기 현금', shares: 1, avgPrice: 0, curPrice: 0, currency: 'USD', target: 30, note: '예수금 및 CMA' }; holdings.push(cashH); }
+        cashH.curPrice = sim.cashUSD; cashH.avgPrice = sim.cashUSD;
+      }
+      closeModal('ledgerSyncModal');
+      renderAll();
+      scheduleCloudAutoSave();
+      showBackupNotice("장부 시계열 재동기화 완료 🥳✨", `전체 매수·매도·액면병합 장부 기준으로 보유 잔고(${holdings.length - 1}종목), CASH($${sim.cashUSD.toFixed(2)})${fixedSellCount ? `, 과거 매도 손익 ${fixedSellCount}건` : ''}이 완벽하게 정리되었습니다! 💖`, true);
+    }
 
     /* 3. 페이지 전환 · PIN · 한글 IME 보호 · 3중 과거 환율 API */
     function switchAppPage(page) {
@@ -1312,7 +1623,7 @@
     function setupGlobalKeyHandlers() {
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
-        for (const id of ['backupStatusModal','cloudSyncModal','deleteConfirmModal','splitEditModal','careerConfigModal','careerStepModal','salaryModal','splitModal','buyModal','sellModal','dividendModal','taxModal','depositModal','fullHistoryModal']) {
+        for (const id of ['backupStatusModal','cloudSyncModal','deleteConfirmModal','ledgerSyncModal','splitEditModal','careerConfigModal','careerStepModal','salaryModal','splitModal','buyModal','sellModal','dividendModal','taxModal','depositModal','fullHistoryModal']) {
           const el=document.getElementById(id); if(el && !el.classList.contains('hidden')) { closeModal(id); break; }
         }
       });
@@ -1384,7 +1695,7 @@
     }
     function encB64(str) { const b=new TextEncoder().encode(str); let s=''; for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); }
     function decB64(b64) { const bin=atob(b64.replace(/\s/g,'')), b=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return new TextDecoder().decode(b); }
-    function buildFullBackupPayload() { return { version:"5.3-suite", updatedAt:new Date().toISOString(), exchangeRate:getCurrentRate(), holdings, buys:buyList, realized:realizedList, deposits:depositList, dividends:dividendList, taxes:taxList, splits:splitList, salaryRecords:salaryList, careerSteps:careerStepList, careerConfig }; }
+    function buildFullBackupPayload() { return { version:"5.4-suite", updatedAt:new Date().toISOString(), exchangeRate:getCurrentRate(), holdings, buys:buyList, realized:realizedList, deposits:depositList, dividends:dividendList, taxes:taxList, splits:splitList, salaryRecords:salaryList, careerSteps:careerStepList, careerConfig }; }
     function applyImportedPayload(d) {
       if(Array.isArray(d.holdings)) holdings=d.holdings; if(Array.isArray(d.buys)) buyList=d.buys;
       if(Array.isArray(d.realized)) realizedList=d.realized; if(Array.isArray(d.deposits)) depositList=d.deposits;
@@ -1446,19 +1757,19 @@
       r.readAsText(f);
     }
 
-    /* 5. 투자 모달 제어 · 세금 출금/환급 토글 · 액면병합 엔진 */
+    /* 5. 투자 모달 제어 · 시계열 평단가 자동계산 · 액면병합 0주 전량 강제매각 엔진 */
     function detectTickerCurrency(t) {
       const r=(t||'').trim(), u=r.toUpperCase(); if(!r) return 'USD';
       if(TICKER_NAME_MAP[r]) return TICKER_NAME_MAP[r].curr||'USD'; if(TICKER_NAME_MAP[u]) return TICKER_NAME_MAP[u].curr||'USD';
       if(/^\d{6}/.test(u)||/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(r)) return 'KRW';
-      const b=buyList.find(x=>normalizeTickerValue(x.ticker)===normalizeTickerValue(r)); if(b&&b.currency) return b.currency;
-      const h=holdings.find(x=>normalizeTickerValue(x.ticker)===normalizeTickerValue(r)); if(h&&h.currency) return h.currency;
+      const b=buyList.find(x=>isSameTicker(x.ticker, r)); if(b&&b.currency) return b.currency;
+      const h=holdings.find(x=>isSameTicker(x.ticker, r)); if(h&&h.currency) return h.currency;
       return 'USD';
     }
     function openBuyModal() {
       editState={type:null,index:null}; const td=new Date().toISOString().split('T')[0];
       document.getElementById('buyModalTitle').innerHTML=`<i class="fa-solid fa-cart-shopping text-slate-200"></i> 신규 매수 자산 기록`;
-      document.getElementById('buySubmitBtn').textContent=`매수 장부 & 포트폴리오에 반영하기 💾`;
+      document.getElementById('buySubmitBtn').textContent=`매수 장부 반영 & 현금(CASH) 차감 💾`;
       document.getElementById('buyDate').value=td; document.getElementById('buyTicker').value='';
       const n=document.getElementById('buyName'); if(n){n.value='';n.dataset.manualEdit='0';}
       document.getElementById('buyCategory').value='미국주식'; document.getElementById('buyShares').value=''; document.getElementById('buyPrice').value='';
@@ -1468,7 +1779,7 @@
     function openSellModal() {
       editState={type:null,index:null}; const td=new Date().toISOString().split('T')[0];
       document.getElementById('sellModalTitle').innerHTML=`<i class="fa-solid fa-receipt text-slate-200"></i> 매도 실현손익 확정`;
-      document.getElementById('sellSubmitBtn').textContent=`실현손익 장부에 저장 & 수량 차감 💰`;
+      document.getElementById('sellSubmitBtn').textContent=`실현손익 저장 & 매도대금 CASH 입금 💰`;
       ['sellTicker','sellShares','sellPrice','sellFee','sellGrossProfit','sellNetProfit'].forEach(id=>document.getElementById(id).value='');
       document.getElementById('sellDate').value=td; document.getElementById('sellRate').value=fmtComma(getCurrentRate());
       document.getElementById('sellRateBadge').textContent='날짜 자동 🌍'; document.getElementById('sellNote').value='수익실현';
@@ -1531,83 +1842,77 @@
       document.getElementById('divRateWrapper').style.display=c==='KRW'?'none':'block';
       const ri=document.getElementById('divRate'); if(c==='KRW') ri.removeAttribute('required'); else{ri.setAttribute('required','required'); if(!ri.value) ri.value=fmtComma(getCurrentRate());}
     }
-
-    /* 🌟 세금 출금(-) / 환급(+) 양방향 전환 제어 🌟 */
     function setTaxType(t) {
       const isRef = t === 'REFUND';
       document.getElementById('taxType').value = isRef ? 'REFUND' : 'WITHDRAW';
-      document.getElementById('btnTaxTypeWithdraw').className = !isRef
-        ? "py-2.5 rounded-lg font-extrabold border border-rose-500 bg-rose-500/20 text-rose-300 transition"
-        : "py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
-      document.getElementById('btnTaxTypeRefund').className = isRef
-        ? "py-2.5 rounded-lg font-extrabold border border-emerald-500 bg-emerald-500/20 text-emerald-300 transition"
-        : "py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
-      const dLb = document.getElementById('taxDateLabel');
-      if (dLb) dLb.textContent = isRef ? '환급 거래일자' : '출금 거래일자';
-      const nEl = document.getElementById('taxNote');
-      if (nEl) nEl.placeholder = isRef ? '예: BULZ 외화세금환급, 배당소득세 환급' : '예: BULZ 외화세금출금, 해외주식 배당소득세 출금';
+      document.getElementById('btnTaxTypeWithdraw').className = !isRef ? "py-2.5 rounded-lg font-extrabold border border-rose-500 bg-rose-500/20 text-rose-300 transition" : "py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
+      document.getElementById('btnTaxTypeRefund').className = isRef ? "py-2.5 rounded-lg font-extrabold border border-emerald-500 bg-emerald-500/20 text-emerald-300 transition" : "py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
+      const dLb = document.getElementById('taxDateLabel'); if (dLb) dLb.textContent = isRef ? '환급 거래일자' : '출금 거래일자';
+      const nEl = document.getElementById('taxNote'); if (nEl) nEl.placeholder = isRef ? '예: BULZ 외화세금환급, 배당소득세 환급' : '예: BULZ 외화세금출금, 해외주식 배당소득세 출금';
       const sBtn = document.getElementById('taxSubmitBtn');
       if (sBtn) {
-        sBtn.className = isRef
-          ? "w-full py-3 bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 text-black font-black rounded-xl hover:from-emerald-300 hover:to-sky-300 transition mt-2 shadow-lg shadow-emerald-500/20"
-          : "w-full py-3 bg-rose-600 text-white font-extrabold rounded-xl hover:bg-rose-500 transition mt-2 shadow-lg";
-        sBtn.textContent = editState.type === 'tax'
-          ? (isRef ? "세금 환급 수정 저장 ✨" : "세금 출금 수정 저장 ✨")
-          : (isRef ? "세금 환급 장부 반영 & 현금(CASH) 충전 💵" : "세금 출금 장부 반영 & 현금(CASH) 차감 💸");
+        sBtn.className = isRef ? "w-full py-3 bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400 text-black font-black rounded-xl hover:from-emerald-300 hover:to-sky-300 transition mt-2 shadow-lg shadow-emerald-500/20" : "w-full py-3 bg-rose-600 text-white font-extrabold rounded-xl hover:bg-rose-500 transition mt-2 shadow-lg";
+        sBtn.textContent = editState.type === 'tax' ? (isRef ? "세금 환급 수정 저장 ✨" : "세금 출금 수정 저장 ✨") : (isRef ? "세금 환급 장부 반영 & 현금(CASH) 충전 💵" : "세금 출금 장부 반영 & 현금(CASH) 차감 💸");
       }
       setTaxCurrency(document.getElementById('taxCurrency').value || 'USD');
     }
     function setTaxCurrency(c) {
       document.getElementById('taxCurrency').value=c;
       const isRef = (document.getElementById('taxType')?.value === 'REFUND');
-      const on = isRef
-        ? "py-2 rounded-lg font-bold border border-emerald-400 bg-emerald-400 text-black"
-        : "py-2 rounded-lg font-bold border border-rose-400 bg-rose-400 text-black";
+      const on = isRef ? "py-2 rounded-lg font-bold border border-emerald-400 bg-emerald-400 text-black" : "py-2 rounded-lg font-bold border border-rose-400 bg-rose-400 text-black";
       const off = "py-2 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-300";
       document.getElementById('btnTaxUSD').className=c==='USD'?on:off; document.getElementById('btnTaxKRW').className=c==='KRW'?on:off;
       document.getElementById('taxAmountLabel').textContent=`정산 금액 (${isRef?'환급세액':'출금세액'} ${c==='KRW'?'₩':'$'})`;
       document.getElementById('taxRateWrapper').style.display=c==='KRW'?'none':'block';
       const ri=document.getElementById('taxRate'); if(c==='KRW') ri.removeAttribute('required'); else{ri.setAttribute('required','required'); if(!ri.value) ri.value=fmtComma(getCurrentRate());}
     }
-
     function setSellCurrency(c, calc=true) {
       document.getElementById('sellCurrency').value=c;
       const on="px-2 py-0.5 rounded font-bold bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black transition", off="px-2 py-0.5 rounded font-medium text-zinc-400 hover:text-white transition";
       document.getElementById('btnSellUSD').className=c==='USD'?on:off; document.getElementById('btnSellKRW').className=c==='KRW'?on:off;
-      document.getElementById('sellPriceLabel').textContent=c==='KRW'?"매도 단가 (₩ 원화 · 선택)":"매도 단가 ($ 달러 · 선택)";
+      document.getElementById('sellPriceLabel').textContent=c==='KRW'?"매도 단가 (₩ 원화)":"매도 단가 ($ 달러)";
       document.getElementById('sellRateWrapper').style.display=c==='KRW'?'none':'block';
       if(c==='USD'&&!document.getElementById('sellRate').value) document.getElementById('sellRate').value=fmtComma(getCurrentRate());
       if(calc) updateSellAutoCalc(true);
     }
     function handleSellTickerChange(v) { const t=normalizeTickerValue(v); if(t) setSellCurrency(detectTickerCurrency(t),false); updateSellAutoCalc(true); }
-    function getHistoricalBuyAvgCost(ticker, refDate) {
-      const target=normalizeTickerValue(ticker), base=target.split('(')[0].trim(), tr=getCurrentRate(); if(!target) return null;
-      const m=buyList.filter(b=>{ const bt=normalizeTickerValue(b.ticker); return (bt===target||bt.split('(')[0].trim()===base)&&(!refDate||!b.date||b.date<=refDate)&&toNum(b.shares)>0&&toNum(b.price)>0; });
-      if(m.length) {
-        let sh=0,krw=0,usd=0,ush=0; m.forEach(b=>{const s=toNum(b.shares),p=toNum(b.price);sh+=s;if(b.currency==='USD'){usd+=s*p;ush+=s;krw+=s*p*toNum(b.rate,tr);}else krw+=s*p;});
-        if(sh>0) return {source:'BUYS',count:m.length,avgCostKRW:krw/sh,avgCostUSD:ush>0?usd/ush:0,hasUSD:ush>0};
+
+    /* 🌟 시계열 이동평균법 기준 매도 당시 실제 보유 평단가 조회 🌟 */
+    function getHistoricalBuyAvgCost(ticker, refDate, excludeSellIdx = -1) {
+      const key = getCanonicalTickerKey(ticker), tr = getCurrentRate(); if (!key) return null;
+      const sim = computeChronologicalLedger({ stopBeforeDate: refDate || null, excludeSellIdx });
+      const pos = sim.positions[key];
+      if (pos && pos.shares > 1e-6 && pos.costKRW > 0) {
+        return { source: 'TIMELINE', sharesHeld: pos.shares, avgCostKRW: pos.costKRW / pos.shares, avgCostUSD: pos.currency === 'USD' ? pos.costNative / pos.shares : 0, hasUSD: pos.currency === 'USD' };
       }
-      const h=holdings.find(x=>normalizeTickerValue(x.ticker)===target||normalizeTickerValue(x.ticker).split('(')[0].trim()===base);
-      if(h&&toNum(h.avgPrice)>0) return {source:'HOLDING',count:1,avgCostKRW:h.currency==='USD'?toNum(h.avgPrice)*tr:toNum(h.avgPrice),avgCostUSD:h.currency==='USD'?toNum(h.avgPrice):0,hasUSD:h.currency==='USD'};
+      const h = holdings.find(x => isSameTicker(x.ticker, ticker));
+      if (h && toNum(h.avgPrice) > 0) {
+        return { source: 'HOLDING', sharesHeld: toNum(h.shares), avgCostKRW: h.currency === 'USD' ? toNum(h.avgPrice) * tr : toNum(h.avgPrice), avgCostUSD: h.currency === 'USD' ? toNum(h.avgPrice) : 0, hasUSD: h.currency === 'USD' };
+      }
       return null;
     }
     function updateSellAutoCalc(ov=true) {
       const b=document.getElementById('sellAvgCostBadge'), t=normalizeTickerValue(document.getElementById('sellTicker')?.value), d=(document.getElementById('sellDate')?.value||'').trim();
       const sh=toNum(document.getElementById('sellShares')?.value,0), c=document.getElementById('sellCurrency')?.value||'USD', pr=toNum(document.getElementById('sellPrice')?.value,0);
       const r=c==='USD'?toNum(document.getElementById('sellRate')?.value,getCurrentRate()):1, fee=toNum(document.getElementById('sellFee')?.value,0);
-      if(!t){ if(b) b.innerHTML='💡 종목과 매도일을 입력하면 당시 매입평단가를 자동으로 찾아 계산합니다'; return; }
-      const info=getHistoricalBuyAvgCost(t,d);
-      if(!info){ if(b) b.innerHTML=`<span class="text-amber-300">⚠️ <strong>${escapeHTML(t)}</strong> 매수 기록이 없어요. 아래 손익 칸에 직접 입력해 주세요!</span>`; return; }
-      let html=`💡 ${escapeHTML(d||'전체')} 기준 평단가: ${info.hasUSD?`<strong class="text-white">$${info.avgCostUSD.toFixed(2)}</strong> · `:''}<strong class="text-sky-400">₩${Math.round(info.avgCostKRW).toLocaleString()}</strong>`;
+      if(!t){ if(b) b.innerHTML='💡 종목과 매도일을 입력하면 매도 당시 보유 중이던 시계열 평단가로 정확히 계산합니다'; return; }
+      const exIdx = (editState.type === 'sell' && editState.index !== null) ? editState.index : -1;
+      const info = getHistoricalBuyAvgCost(t, d, exIdx);
+      const rev = (sh > 0 && pr > 0) ? (c === 'USD' ? sh * pr * r : sh * pr) : 0;
+      if(!info){
+        if(b) b.innerHTML=`<span class="text-amber-300">⚠️ <strong>${escapeHTML(t)}</strong> 당시 보유 원가가 없습니다.${rev>0?` (매도대금 <strong class="text-emerald-300">+₩${Math.round(rev).toLocaleString()}</strong>)`:''} 손익을 직접 입력해 주세요!</span>`;
+        return;
+      }
+      let html=`💡 ${escapeHTML(d||'현재')} 시계열 보유평단(${Number(info.sharesHeld.toFixed(4)).toLocaleString()}주): ${info.hasUSD?`<strong class="text-white">$${info.avgCostUSD.toFixed(2)}</strong> · `:''}<strong class="text-sky-400">₩${Math.round(info.avgCostKRW).toLocaleString()}</strong>`;
       if(sh>0&&pr>0){
-        const rev=c==='USD'?sh*pr*r:sh*pr, cost=sh*info.avgCostKRW, g=Math.round(rev-cost), n=Math.round(g-fee);
+        const cost=sh*info.avgCostKRW, g=Math.round(rev-cost), n=Math.round(g-fee);
         if(ov){ document.getElementById('sellGrossProfit').value=fmtComma(g); document.getElementById('sellNetProfit').value=fmtComma(n); }
-        html+=`<div class="mt-1 pt-1 border-t border-zinc-800/80 text-[10px] text-zinc-400">⚡ 자동계산: 매도액 ₩${Math.round(rev).toLocaleString()} − 원가 ₩${Math.round(cost).toLocaleString()}</div>`;
+        html+=`<div class="mt-1 pt-1 border-t border-zinc-800/80 text-[10px] text-zinc-300">💵 매도대금(CASH 입금): <strong class="text-emerald-300">+₩${Math.round(rev).toLocaleString()}</strong> − 원가 ₩${Math.round(cost).toLocaleString()}</div>`;
       }
       if(b) b.innerHTML=html;
     }
 
-    /* 액면병합 신규 적용 */
+    /* 🌟 액면병합 / 분할 (변경 주수 0 전량 강제매각 완벽 허용) 🌟 */
     function openSplitModal() {
       document.getElementById('splitDate').value=new Date().toISOString().split('T')[0]; document.getElementById('splitTicker').value='';
       document.getElementById('splitCashInLieu').value='';
@@ -1617,47 +1922,84 @@
       document.getElementById('splitRecordRealized').checked=true; document.getElementById('splitAdjustBuys').checked=true; document.getElementById('splitNote').value='';
       toggleSplitRealizedBox(); setSplitType('REVERSE'); renderSplitHistoryList(); updateSplitPreview(false); openModal('splitModal');
     }
+    function setSplitFullCashout() {
+      setSplitType('REVERSE');
+      const t = normalizeTickerValue(document.getElementById('splitTicker')?.value);
+      const d = (document.getElementById('splitDate')?.value || '').trim();
+      const est = t ? estimatePreSplitShares(t, d) : { shares: 0 };
+      if (est.shares > 0) document.getElementById('splitOldRatio').value = est.shares;
+      document.getElementById('splitNewRatio').value = '0';
+      document.getElementById('splitAdjustBuys').checked = false;
+      const fEl = document.getElementById('splitFracShares'); if (fEl) fEl.dataset.manualEdit = '0';
+      updateSplitPreview(false);
+    }
     function toggleSplitRealizedBox() { const w=document.getElementById('splitRealizedWrap'); if(w) w.style.display=document.getElementById('splitRecordRealized')?.checked?'block':'none'; }
     function setSplitType(t) {
       document.getElementById('splitType').value=t;
       document.getElementById('btnSplitReverse').className=t==='REVERSE'?"py-2.5 rounded-lg font-extrabold border border-purple-400 bg-purple-500/20 text-purple-200 transition":"py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
       document.getElementById('btnSplitForward').className=t==='FORWARD'?"py-2.5 rounded-lg font-extrabold border border-sky-400 bg-sky-500/20 text-sky-200 transition":"py-2.5 rounded-lg font-bold border border-zinc-700 bg-zinc-800 text-zinc-400 transition";
       document.getElementById('splitOldRatio').value=t==='REVERSE'?'10':'1'; document.getElementById('splitNewRatio').value=t==='REVERSE'?'1':'2';
-      document.getElementById('splitRatioHint').textContent=t==='REVERSE'?'예: 10 : 1 (수량 1/10, 단가 10배)':'예: 1 : 2 (수량 2배, 단가 1/2)';
+      document.getElementById('splitRatioHint').textContent=t==='REVERSE'?'예: 10 : 1 (수량 1/10, 단가 10배) · 병합 후 0주 전량 매각 시 변경 주수에 0 입력':'예: 1 : 2 (수량 2배, 단가 1/2)';
       updateSplitPreview(false);
     }
     function estimatePreSplitShares(ticker, splitDate) {
-      const h=holdings.find(x=>normalizeTickerValue(x.ticker)===ticker);
-      if(h && toNum(h.shares)>0) return { shares: toNum(h.shares), holding: h };
-      const buys=buyList.filter(b=>normalizeTickerValue(b.ticker)===ticker&&(!splitDate||!b.date||b.date<=splitDate)).reduce((a,b)=>a+toNum(b.shares),0);
-      const sells=realizedList.filter(r=>normalizeTickerValue(r.ticker)===ticker&&(!splitDate||!r.date||r.date<=splitDate)).reduce((a,r)=>a+toNum(r.shares),0);
-      return { shares: Math.max(0, buys - sells), holding: null };
+      const key = getCanonicalTickerKey(ticker);
+      const sim = computeChronologicalLedger({ stopBeforeDate: splitDate || null });
+      const pos = sim.positions[key];
+      const h = holdings.find(x => isSameTicker(x.ticker, ticker));
+      if (pos && pos.shares > 1e-6) return { shares: pos.shares, avgCostKRW: pos.costKRW / pos.shares, holding: h || null };
+      if (h && toNum(h.shares) > 0) return { shares: toNum(h.shares), avgCostKRW: h.currency === 'USD' ? toNum(h.avgPrice) * getCurrentRate() : toNum(h.avgPrice), holding: h };
+      return { shares: 0, avgCostKRW: 0, holding: h || null };
     }
     function updateSplitPreview(isManualFrac = false) {
       const box=document.getElementById('splitPreviewBox'), t=normalizeTickerValue(document.getElementById('splitTicker')?.value), d=(document.getElementById('splitDate')?.value||'').trim();
-      const type=document.getElementById('splitType')?.value||'REVERSE', oR=toNum(document.getElementById('splitOldRatio')?.value,0), nR=toNum(document.getElementById('splitNewRatio')?.value,0);
-      const adj=document.getElementById('splitAdjustBuys')?.checked, cashAmt=Math.max(0, toNum(document.getElementById('splitCashInLieu')?.value, 0));
+      const type=document.getElementById('splitType')?.value||'REVERSE', oR=toNum(document.getElementById('splitOldRatio')?.value,0), nR=toNum(document.getElementById('splitNewRatio')?.value,-1);
+      const isFull = (type === 'REVERSE' && nR === 0);
+      const adjEl = document.getElementById('splitAdjustBuys');
+      const adj = isFull ? false : adjEl?.checked;
+      const cashAmt=Math.max(0, toNum(document.getElementById('splitCashInLieu')?.value, 0));
       const curr=detectTickerCurrency(t), rWrap=document.getElementById('splitRateWrapper');
       if(rWrap) rWrap.style.display = curr==='KRW' ? 'none' : 'block';
       document.getElementById('splitCashLabel').textContent=`강제 매각대금 (${curr==='KRW'?'₩ 원화':'$ USD'})`;
+      const fLb = document.getElementById('splitFracLabel');
+      if (fLb) fLb.textContent = isFull ? '전량 강제매각 수량 (기존 주수)' : '매각 단주 수량 (병합 후 기준)';
       const fEl=document.getElementById('splitFracShares'), pEl=document.getElementById('splitRealizedProfit'), hintEl=document.getElementById('splitRealizedHint');
       if(isManualFrac && fEl) fEl.dataset.manualEdit = fEl.value.trim() ? '1' : '0';
       if(!t){ box.innerHTML='💡 종목과 비율을 입력하면 변경될 수량과 단주 강제매각 결과를 미리 보여드립니다'; if(hintEl) hintEl.textContent=''; return; }
-      if(oR<=0||nR<=0||oR===nR){ box.innerHTML='<span class="text-amber-300">⚠️ 서로 다른 양수 비율을 입력해 주세요.</span>'; return; }
-      const f=nR/oR, est=estimatePreSplitShares(t,d), h=est.holding, mb=buyList.filter(b=>normalizeTickerValue(b.ticker)===t&&(!d||!b.date||b.date<=d));
-      const rawNew=est.shares*f, autoFrac=(type==='REVERSE'&&rawNew>0)?Number((rawNew-Math.floor(rawNew)).toFixed(6)):0;
+      if(oR<=0 || nR<0 || (!isFull && (nR===0 || oR===nR))){
+        box.innerHTML='<span class="text-amber-300">⚠️ 액면병합 시 0(전량 강제매각) 또는 서로 다른 양수 비율을 입력해 주세요.</span>'; return;
+      }
+
+      const est = estimatePreSplitShares(t, d), h = est.holding;
+      const mb = buyList.filter(b => isSameTicker(b.ticker, t) && (!d || !b.date || b.date <= d));
+      const sRate = curr==='USD' ? toNum(document.getElementById('splitRate')?.value, getCurrentRate()) : 1;
+
+      if (isFull) {
+        const autoSold = est.shares > 0 ? est.shares : oR;
+        if (!isManualFrac && fEl && fEl.dataset.manualEdit !== '1') fEl.value = String(autoSold);
+        const soldSh = toNum(fEl?.value, autoSold);
+        if (cashAmt > 0) {
+          const revK = curr === 'USD' ? cashAmt * sRate : cashAmt;
+          const cK = est.avgCostKRW > 0 ? soldSh * est.avgCostKRW : 0;
+          if (pEl && pEl.dataset.manualEdit !== '1') pEl.value = fmtComma(Math.round(revK - cK));
+          if (hintEl) hintEl.textContent = cK > 0 ? `매각 ₩${Math.round(revK).toLocaleString()} − 원가 ₩${Math.round(cK).toLocaleString()}` : `환산 ₩${Math.round(revK).toLocaleString()}`;
+        } else { if (pEl && pEl.dataset.manualEdit !== '1') pEl.value = ''; if (hintEl) hintEl.textContent = ''; }
+        box.innerHTML = `<div class="text-amber-300 font-bold">⚡ 0주 전량 단주 강제매각 모드 (${escapeHTML(t)})</div><div>📦 보유 수량: ${est.shares.toLocaleString()}주 ➜ <strong class="text-white">0주 (잔고에서 자동 정리)</strong></div>${cashAmt > 0 ? `<div class="text-emerald-300">💵 전량 매각대금: ${curr === 'USD' ? '$' + cashAmt.toFixed(2) : '₩' + Math.round(cashAmt).toLocaleString()} ➜ CASH 입금</div>` : ''}<div class="text-zinc-400">📋 과거 매수 장부 원본은 그대로 보존됩니다</div>`;
+        return;
+      }
+
+      const f = nR / oR, rawNew = est.shares * f, autoFrac = (type === 'REVERSE' && rawNew > 0) ? Number((rawNew - Math.floor(rawNew)).toFixed(6)) : 0;
       if(!isManualFrac && fEl && fEl.dataset.manualEdit!=='1') fEl.value = autoFrac>1e-6 ? String(autoFrac) : '';
       const fracNew=toNum(fEl?.value, autoFrac), kept=(type==='REVERSE'&&(cashAmt>0||fracNew>0)&&est.shares>0)?Math.max(0,Number((rawNew-fracNew).toFixed(6))):Number(rawNew.toFixed(6));
-      const sRate = curr==='USD' ? toNum(document.getElementById('splitRate')?.value, getCurrentRate()) : 1;
       if(cashAmt>0) {
-        const revK=curr==='USD'?cashAmt*sRate:cashAmt, ci=getHistoricalBuyAvgCost(t,d), cK=(ci&&fracNew>0)?(fracNew/f)*ci.avgCostKRW:0;
+        const revK=curr==='USD'?cashAmt*sRate:cashAmt, cK=(est.avgCostKRW>0&&fracNew>0)?(fracNew/f)*est.avgCostKRW:0;
         if(pEl&&pEl.dataset.manualEdit!=='1') pEl.value=fmtComma(Math.round(revK-cK));
         if(hintEl) hintEl.textContent=cK>0?`매각 ₩${Math.round(revK).toLocaleString()} − 원가 ₩${Math.round(cK).toLocaleString()}`:`환산 ₩${Math.round(revK).toLocaleString()}`;
       } else { if(pEl&&pEl.dataset.manualEdit!=='1') pEl.value=''; if(hintEl) hintEl.textContent=''; }
       if(!h&&!mb.length&&cashAmt<=0){ box.innerHTML=`<span class="text-amber-300">⚠️ <strong>${escapeHTML(t)}</strong> 기록을 찾지 못했습니다.</span>`; return; }
       const ln=[];
       if(h){ const u=h.currency==='USD', fp=p=>u?'$'+p.toFixed(2):'₩'+Math.round(p).toLocaleString(); ln.push(`<div>📦 보유 잔고: ${toNum(h.shares).toLocaleString()}주 ➜ <strong class="text-white">${kept.toLocaleString()}주</strong>${fracNew>0?` <span class="text-amber-300">(단주 ${fracNew}주 매각)</span>`:''}</div><div>🏷️ 평균 단가: ${fp(toNum(h.avgPrice))} ➜ <strong class="text-sky-400">${fp(toNum(h.avgPrice)/f)}</strong></div>`); }
-      else if(est.shares>0) ln.push(`<div>📊 추정 수량: ${est.shares.toLocaleString()}주 ➜ <strong class="text-white">${kept.toLocaleString()}주</strong></div>`);
+      else if(est.shares>0) ln.push(`<div>📊 시계열 수량: ${est.shares.toLocaleString()}주 ➜ <strong class="text-white">${kept.toLocaleString()}주</strong></div>`);
       if(cashAmt>0) ln.push(`<div class="text-emerald-300">💵 강제 매각대금: ${curr==='USD'?'$'+cashAmt.toFixed(2):'₩'+Math.round(cashAmt).toLocaleString()} ➜ CASH 입금</div>`);
       ln.push(adj?`<div class="text-purple-300">📋 과거 매수 장부 ${mb.length}건 일괄 보정</div>`:`<div class="text-zinc-500">📋 과거 매수 장부 원본 유지</div>`);
       box.innerHTML=ln.join('');
@@ -1665,39 +2007,56 @@
     function handleSplitSubmit(e) {
       e.preventDefault();
       const type=document.getElementById('splitType').value, date=(document.getElementById('splitDate').value||'').trim()||new Date().toISOString().split('T')[0];
-      const ticker=normalizeTickerValue(document.getElementById('splitTicker').value), oldR=toNum(document.getElementById('splitOldRatio').value,0), newR=toNum(document.getElementById('splitNewRatio').value,0);
-      const adjustBuys=document.getElementById('splitAdjustBuys').checked, cashInLieu=Math.max(0,toNum(document.getElementById('splitCashInLieu').value,0));
+      const ticker=normalizeTickerValue(document.getElementById('splitTicker').value), oldR=toNum(document.getElementById('splitOldRatio').value,0), newR=toNum(document.getElementById('splitNewRatio').value,-1);
+      const isFull = (type === 'REVERSE' && newR === 0);
+      const adjustBuys = isFull ? false : document.getElementById('splitAdjustBuys').checked;
+      const cashInLieu=Math.max(0,toNum(document.getElementById('splitCashInLieu').value,0));
       const fracShares=Math.max(0,toNum(document.getElementById('splitFracShares').value,0)), recordRealized=document.getElementById('splitRecordRealized').checked;
-      const note=(document.getElementById('splitNote').value||'').trim()||`${oldR}:${newR} ${type==='REVERSE'?'액면병합':'액면분할'}${cashInLieu>0?' (단주 강제매각)':''}`;
-      if(!ticker||oldR<=0||newR<=0||oldR===newR) return;
-      const factor=newR/oldR, h=holdings.find(x=>normalizeTickerValue(x.ticker)===ticker), mb=adjustBuys?buyList.filter(b=>normalizeTickerValue(b.ticker)===ticker&&(!b.date||b.date<=date)):[];
-      if(!h&&!mb.length&&cashInLieu<=0){ showBackupNotice("대상 종목 없음 ⚠️",`${escapeHTML(ticker)} 기록을 찾지 못했습니다.`,false); return; }
+      const note=(document.getElementById('splitNote').value||'').trim()||(isFull?`${oldR}주➜0주 전량 강제매각`:`${oldR}:${newR} ${type==='REVERSE'?'액면병합':'액면분할'}${cashInLieu>0?' (단주 강제매각)':''}`);
+      if(!ticker || oldR<=0 || newR<0 || (!isFull && (newR===0 || oldR===newR))) return;
+
+      const factor = isFull ? 0 : (newR / oldR);
+      const h = holdings.find(x => isSameTicker(x.ticker, ticker));
+      const mb = adjustBuys ? buyList.filter(b => isSameTicker(b.ticker, ticker) && (!b.date || b.date <= date)) : [];
+      if(!h && !mb.length && cashInLieu<=0 && !isFull){ showBackupNotice("대상 종목 없음 ⚠️",`${escapeHTML(ticker)} 기록을 찾지 못했습니다.`,false); return; }
+
       const id='sp_'+Date.now(), curr=h?h.currency:detectTickerCurrency(ticker), splitRate=curr==='USD'?toNum(document.getElementById('splitRate').value,getCurrentRate()):1;
       let snap=null, cDelta=0, actualFrac=fracShares, realizedCreated=false;
-      if(h){
-        const bs=toNum(h.shares), ba=toNum(h.avgPrice), bc=toNum(h.curPrice), rs=bs*factor;
-        if(type==='REVERSE'&&(cashInLieu>0||fracShares>0)){ actualFrac=fracShares>0?fracShares:Number((rs-Math.floor(rs)).toFixed(6)); h.shares=Math.max(0,Number((rs-actualFrac).toFixed(6))); }
-        else h.shares=Number(rs.toFixed(6));
-        h.avgPrice=Number((ba/factor).toFixed(4)); h.curPrice=Number((bc/factor).toFixed(4));
-        snap={beforeShares:bs,beforeAvg:ba,beforeCur:bc,afterShares:h.shares};
+
+      if (isFull) {
+        const est = estimatePreSplitShares(ticker, date);
+        actualFrac = fracShares > 0 ? fracShares : (h ? toNum(h.shares) : (est.shares || oldR));
+        if (h) {
+          snap = { beforeShares: toNum(h.shares), beforeAvg: toNum(h.avgPrice), beforeCur: toNum(h.curPrice), afterShares: 0, removedFromHoldings: true, category: h.category, name: h.name, currency: h.currency, target: h.target, note: h.note };
+          holdings = holdings.filter(x => x !== h);
+        }
+      } else {
+        if (h) {
+          const bs=toNum(h.shares), ba=toNum(h.avgPrice), bc=toNum(h.curPrice), rs=bs*factor;
+          if(type==='REVERSE'&&(cashInLieu>0||fracShares>0)){ actualFrac=fracShares>0?fracShares:Number((rs-Math.floor(rs)).toFixed(6)); h.shares=Math.max(0,Number((rs-actualFrac).toFixed(6))); }
+          else h.shares=Number(rs.toFixed(6));
+          h.avgPrice=Number((ba/factor).toFixed(4)); h.curPrice=Number((bc/factor).toFixed(4));
+          snap={beforeShares:bs,beforeAvg:ba,beforeCur:bc,afterShares:h.shares,removedFromHoldings:false,category:h.category,name:h.name,currency:h.currency,target:h.target,note:h.note};
+          if (h.shares <= 1e-6 && h.ticker !== 'CASH') { snap.removedFromHoldings = true; holdings = holdings.filter(x => x !== h); }
+        }
+        mb.forEach(b=>{ if(!Array.isArray(b._splitUndo)) b._splitUndo=[]; b._splitUndo.push({id,oldShares:b.shares,oldPrice:b.price}); b.shares=Number((toNum(b.shares)*factor).toFixed(6)); b.price=Number((toNum(b.price)/factor).toFixed(4)); });
       }
-      mb.forEach(b=>{ if(!Array.isArray(b._splitUndo)) b._splitUndo=[]; b._splitUndo.push({id,oldShares:b.shares,oldPrice:b.price}); b.shares=Number((toNum(b.shares)*factor).toFixed(6)); b.price=Number((toNum(b.price)/factor).toFixed(4)); });
-      if(cashInLieu>0){
+
+      if (cashInLieu > 0) {
         const c=holdings.find(x=>x.ticker==='CASH'); cDelta=curr==='USD'?cashInLieu:cashInLieu/getCurrentRate();
         if(c){ c.curPrice=Math.max(0,toNum(c.curPrice)+cDelta); c.avgPrice=c.curPrice; }
         if(recordRealized){
           const prRaw=document.getElementById('splitRealizedProfit').value.trim(), revK=curr==='USD'?Math.round(cashInLieu*splitRate):Math.round(cashInLieu);
-          const profK=prRaw!==''?toNum(prRaw,revK):revK, unitP=actualFrac>0?Number((cashInLieu/actualFrac).toFixed(2)):cashInLieu;
+          const profK=prRaw!==''?toNum(prRaw,revK):revK, unitP=actualFrac>0?Number((cashInLieu/actualFrac).toFixed(4)):cashInLieu;
           realizedList.push({ date, ticker, shares:actualFrac||0, price:unitP, currency:curr, rate:splitRate, gross:profK, net:profK, note:`[액면병합 강제매각 ${curr==='USD'?'$'+cashInLieu.toFixed(2):'₩'+Math.round(cashInLieu).toLocaleString()}] ${note}`, _splitId:id });
           realizedCreated=true;
         }
       }
-      splitList.push({id,date,type,ticker,oldRatio:oldR,newRatio:newR,factor,adjustBuys,adjustedBuysCount:mb.length,cashInLieu,fracShares:actualFrac,splitRate,cashDeltaUSD:cDelta,currency:curr,realizedCreated,holdingSnapshot:snap,note});
+      splitList.push({id,date,type,ticker,oldRatio:oldR,newRatio:newR,factor,isFullCashout:isFull,adjustBuys,adjustedBuysCount:mb.length,cashInLieu,fracShares:actualFrac,splitRate,cashDeltaUSD:cDelta,currency:curr,realizedCreated,holdingSnapshot:snap,note});
       closeModal('splitModal'); renderAll(); scheduleCloudAutoSave();
-      showBackupNotice(`${ticker} 반영 완료 🔀✨`,`<strong>${oldR}:${newR}</strong> 비율이 반영되었습니다!`,true);
+      showBackupNotice(`${ticker} 반영 완료 🔀✨`,isFull?`<strong>${oldR}주 ➜ 0주 전량 강제매각</strong>이 정상 반영되었습니다!`:`<strong>${oldR}:${newR}</strong> 비율이 반영되었습니다!`,true);
     }
 
-    /* 액면병합/분할 이력 수정(✏️) 전용 팝업 & CASH/실현손익 차액 자동 재계산 */
     function openSplitEditModal(idx) {
       const s = splitList[idx]; if (!s) return;
       editingSplitIndex = idx;
@@ -1706,7 +2065,7 @@
       document.getElementById('splitEditSummaryBadge').innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 font-bold text-white">${getTickerDotHTML(s.ticker)}${escapeHTML(s.ticker)}</span>
-          <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${s.type==='REVERSE'?'bg-purple-500/20 text-purple-300 border-purple-400/30':'bg-sky-500/20 text-sky-300 border-sky-400/30'}">${s.type==='REVERSE'?'액면병합':'액면분할'} ${s.oldRatio}:${s.newRatio}</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${s.isFullCashout?'bg-amber-500/20 text-amber-300 border-amber-400/30':(s.type==='REVERSE'?'bg-purple-500/20 text-purple-300 border-purple-400/30':'bg-sky-500/20 text-sky-300 border-sky-400/30')}">${s.isFullCashout?`전량 강제매각 (${s.oldRatio}➜0)`:`${s.type==='REVERSE'?'액면병합':'액면분할'} ${s.oldRatio}:${s.newRatio}`}</span>
         </div>`;
       document.getElementById('editSplitDate').value = s.date || '';
       document.getElementById('editSplitCashLabel').textContent = `강제 매각대금 (${curr==='KRW'?'₩ 원화':'$ USD'})`;
@@ -1761,7 +2120,7 @@
         const revK = curr === 'USD' ? Math.round(newCash * newRate) : Math.round(newCash);
         const profRaw = document.getElementById('editSplitRealizedProfit').value.trim();
         const profK = profRaw !== '' ? toNum(profRaw, revK) : revK;
-        const unitP = newFrac > 0 ? Number((newCash / newFrac).toFixed(2)) : newCash;
+        const unitP = newFrac > 0 ? Number((newCash / newFrac).toFixed(4)) : newCash;
         const rObj = { date: newDate, ticker: s.ticker, shares: newFrac || 0, price: unitP, currency: curr, rate: newRate, gross: profK, net: profK, note: `[액면병합 강제매각 ${curr==='USD'?'$'+newCash.toFixed(2):'₩'+Math.round(newCash).toLocaleString()}] ${newNote}`, _splitId: s.id };
         if (rIdx !== -1) realizedList[rIdx] = rObj; else realizedList.push(rObj);
         s.realizedCreated = true;
@@ -1780,7 +2139,7 @@
     function renderSplitHistoryList() {
       const el=document.getElementById('splitHistoryList'), cnt=document.getElementById('splitHistoryCount');
       if(cnt) cnt.textContent=`${splitList.length}건`; if(!el) return;
-      el.innerHTML = splitList.length ? splitList.map((s,idx)=>({...s,idx})).sort((a,b)=>new Date(b.date)-new Date(a.date)).map(s=>`<div class="p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800 flex items-center justify-between gap-2"><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-zinc-400 font-num">${escapeHTML(s.date)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${s.type==='REVERSE'?'bg-purple-500/20 text-purple-300 border-purple-400/30':'bg-sky-500/20 text-sky-300 border-sky-400/30'}">${s.type==='REVERSE'?'병합':'분할'} ${s.oldRatio}:${s.newRatio}</span><span class="font-bold text-white">${escapeHTML(s.ticker)}</span>${s.cashInLieu>0?`<span class="text-[10px] text-emerald-400 font-num font-bold">매각 ${s.currency==='USD'?'$'+toNum(s.cashInLieu).toFixed(2):'₩'+Math.round(toNum(s.cashInLieu)).toLocaleString()}</span>`:''}</div><div class="text-[10px] text-zinc-400 mt-0.5 truncate">${escapeHTML(s.note||'-')}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openSplitEditModal(${s.idx})" title="수정" class="btn-row-edit"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg></button><button type="button" onclick="undoSplit(${s.idx})" class="px-2 py-1 rounded-lg bg-rose-950/50 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 font-bold text-[10px] whitespace-nowrap">복구 ↩️</button></div></div>`).join('') : `<div class="text-center py-4 text-zinc-500">기록된 병합/분할 이력이 없습니다 ☕</div>`;
+      el.innerHTML = splitList.length ? splitList.map((s,idx)=>({...s,idx})).sort((a,b)=>new Date(b.date)-new Date(a.date)).map(s=>`<div class="p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800 flex items-center justify-between gap-2"><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-zinc-400 font-num">${escapeHTML(s.date)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${s.isFullCashout?'bg-amber-500/20 text-amber-300 border-amber-400/30':(s.type==='REVERSE'?'bg-purple-500/20 text-purple-300 border-purple-400/30':'bg-sky-500/20 text-sky-300 border-sky-400/30')}">${s.isFullCashout?`전량매각 ${s.oldRatio}➜0`:`${s.type==='REVERSE'?'병합':'분할'} ${s.oldRatio}:${s.newRatio}`}</span><span class="font-bold text-white">${escapeHTML(s.ticker)}</span>${s.cashInLieu>0?`<span class="text-[10px] text-emerald-400 font-num font-bold">매각 ${s.currency==='USD'?'$'+toNum(s.cashInLieu).toFixed(2):'₩'+Math.round(toNum(s.cashInLieu)).toLocaleString()}</span>`:''}</div><div class="text-[10px] text-zinc-400 mt-0.5 truncate">${escapeHTML(s.note||'-')}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openSplitEditModal(${s.idx})" title="수정" class="btn-row-edit"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg></button><button type="button" onclick="undoSplit(${s.idx})" class="px-2 py-1 rounded-lg bg-rose-950/50 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 font-bold text-[10px] whitespace-nowrap">복구 ↩️</button></div></div>`).join('') : `<div class="text-center py-4 text-zinc-500">기록된 병합/분할 이력이 없습니다 ☕</div>`;
     }
     function undoSplit(i) {
       const s=splitList[i]; if(!s) return;
@@ -1788,14 +2147,44 @@
         buyList.forEach(b=>{ if(Array.isArray(b._splitUndo)){ const k=b._splitUndo.findIndex(u=>u.id===s.id); if(k!==-1){b.shares=b._splitUndo[k].oldShares;b.price=b._splitUndo[k].oldPrice;b._splitUndo.splice(k,1);} } });
         realizedList = realizedList.filter(r => r._splitId !== s.id);
       }
-      const h=holdings.find(x=>normalizeTickerValue(x.ticker)===normalizeTickerValue(s.ticker));
-      if(h&&s.holdingSnapshot){ h.shares=s.holdingSnapshot.beforeShares; h.avgPrice=s.holdingSnapshot.beforeAvg; h.curPrice=s.holdingSnapshot.beforeCur; }
+      const h=holdings.find(x=>isSameTicker(x.ticker, s.ticker));
+      if(s.holdingSnapshot){
+        if(h){ h.shares=s.holdingSnapshot.beforeShares; h.avgPrice=s.holdingSnapshot.beforeAvg; h.curPrice=s.holdingSnapshot.beforeCur; }
+        else if(s.holdingSnapshot.beforeShares > 0){
+          holdings.unshift({ category:s.holdingSnapshot.category||'미국주식', ticker:s.ticker, name:s.holdingSnapshot.name||s.ticker, shares:s.holdingSnapshot.beforeShares, avgPrice:s.holdingSnapshot.beforeAvg, curPrice:s.holdingSnapshot.beforeCur, currency:s.holdingSnapshot.currency||s.currency||'USD', target:s.holdingSnapshot.target||0, note:s.holdingSnapshot.note||'병합 복구' });
+        }
+      }
       if(toNum(s.cashDeltaUSD)>0){ const c=holdings.find(x=>x.ticker==='CASH'); if(c){c.curPrice=Math.max(0,toNum(c.curPrice)-toNum(s.cashDeltaUSD));c.avgPrice=c.curPrice;} }
       splitList.splice(i,1); renderAll(); renderSplitHistoryList(); scheduleCloudAutoSave();
       showBackupNotice("원상 복구 완료 ↩️✨",`${escapeHTML(s.ticker)}의 액면병합 및 강제매각 기록을 이전 상태로 되돌렸습니다.`,true);
     }
     /* ========== [코드 3/4 끝 - 이 줄 바로 아래에 4/4 이어붙이기] ========== */
-    /* ================= 🌟 [코드 4/4] 7대 장부 렌더링(매도 수량·세금 환급) · 차트 · 연봉/퇴직금 · 부팅 완결편 🌟 ================= */
+    /* ================= 🌟 [코드 4/4] 방식 B 현금흐름 · 7대 장부 렌더링 · 차트 · 커리어/퇴직금 · 부팅 완결편 🌟 ================= */
+    let latestLedgerSim = null;
+
+    function getBuyCostUSD(b, fallbackRate = getCurrentRate()) {
+      const sh = toNum(b?.shares, 0), pr = toNum(b?.price, 0);
+      if (sh <= 0 || pr <= 0) return 0;
+      return (b?.currency === 'USD') ? (sh * pr) : ((sh * pr) / fallbackRate);
+    }
+    function getSellProceedsUSD(r, fallbackRate = getCurrentRate(), snap = null) {
+      if (!r || r._splitId) return 0;
+      const sh = toNum(r.shares, 0), pr = toNum(r.price, 0), feeUSD = toNum(r.fee, 0) / fallbackRate;
+      if (sh > 0 && pr > 0) {
+        const grossUSD = (r.currency === 'KRW') ? ((sh * pr) / fallbackRate) : (sh * pr);
+        return Math.max(0, grossUSD - feeUSD);
+      }
+      if (snap && toNum(snap.proceedsKRW) > 0) return Math.max(0, (toNum(snap.proceedsKRW) - toNum(r.fee, 0)) / fallbackRate);
+      return Math.max(0, toNum(r.net, 0) / fallbackRate);
+    }
+    function updateHoldingCurPrice(idx, val) {
+      const h = holdings[idx]; if (!h) return;
+      const n = toNum(val, -1); if (n < 0) return;
+      h.curPrice = n;
+      if (h.ticker === 'CASH') h.avgPrice = n;
+      renderAll(); scheduleCloudAutoSave();
+      if (activeFullModalType === 'holdings') openFullHistoryModal('holdings');
+    }
 
     /* 6. 통합 수정(✏️) / 삭제·복구(🗑️) 라우터 */
     function triggerEdit(type, idx) {
@@ -1804,7 +2193,7 @@
       if (type === 'buy' && buyList[idx]) {
         const it = buyList[idx];
         document.getElementById('buyModalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-slate-200"></i> 매수 수정`;
-        document.getElementById('buySubmitBtn').textContent = `수정 내용 저장 ✨`;
+        document.getElementById('buySubmitBtn').textContent = `수정 내용 저장 & CASH 재반영 ✨`;
         document.getElementById('buyDate').value = it.date || '';
         document.getElementById('buyTicker').value = it.ticker || '';
         const n = document.getElementById('buyName'); n.value = it.name || ''; n.dataset.manualEdit = (it.name && it.name.length > 1) ? '1' : '0';
@@ -1819,7 +2208,7 @@
       } else if (type === 'sell' && realizedList[idx]) {
         const it = realizedList[idx], c = it.currency || detectTickerCurrency(it.ticker);
         document.getElementById('sellModalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-slate-200"></i> 매도 수정`;
-        document.getElementById('sellSubmitBtn').textContent = `수정 내용 저장 ✨`;
+        document.getElementById('sellSubmitBtn').textContent = `수정 내용 저장 & CASH 재반영 ✨`;
         document.getElementById('sellDate').value = it.date || '';
         document.getElementById('sellTicker').value = it.ticker || '';
         document.getElementById('sellShares').value = fmtComma(it.shares || 0);
@@ -1888,13 +2277,13 @@
         tEl.textContent = '액면병합 / 분할 원상 복구 확인';
         dEl.innerHTML = `
           <div class="flex justify-between"><span class="text-zinc-400">기준일 / 종목</span><span class="text-white font-bold">${escapeHTML(s.date)} · ${escapeHTML(s.ticker)}</span></div>
-          <div class="flex justify-between"><span class="text-zinc-400">적용 비율</span><span class="text-purple-300 font-bold">${s.type === 'REVERSE' ? '액면병합' : '액면분할'} ${s.oldRatio} : ${s.newRatio}</span></div>
+          <div class="flex justify-between"><span class="text-zinc-400">적용 내용</span><span class="${s.isFullCashout ? 'text-amber-300' : 'text-purple-300'} font-bold">${s.isFullCashout ? `전량 강제매각 (${s.oldRatio}➜0)` : `${s.type === 'REVERSE' ? '액면병합' : '액면분할'} ${s.oldRatio} : ${s.newRatio}`}</span></div>
           ${toNum(s.cashInLieu) > 0 ? `<div class="flex justify-between"><span class="text-zinc-400">강제 매각대금</span><span class="text-emerald-400 font-bold">${s.currency === 'USD' ? '$' + toNum(s.cashInLieu).toFixed(2) : '₩' + Math.round(toNum(s.cashInLieu)).toLocaleString()} (CASH·실현손익 동시 복구)</span></div>` : ''}`;
       } else {
         tEl.textContent = '기록 삭제 확인';
         let info = '선택한 항목을 영구 삭제하시겠습니까?';
-        if (type === 'buy' && buyList[idx]) info = `${escapeHTML(buyList[idx].date)} · ${escapeHTML(buyList[idx].ticker)} (${toNum(buyList[idx].shares).toLocaleString()}주 매수)`;
-        else if (type === 'sell' && realizedList[idx]) info = `${escapeHTML(realizedList[idx].date)} · ${escapeHTML(realizedList[idx].ticker)} (${toNum(realizedList[idx].shares) > 0 ? Number(toNum(realizedList[idx].shares)).toLocaleString(undefined, { maximumFractionDigits: 6 }) + '주 ' : ''}실현손익)`;
+        if (type === 'buy' && buyList[idx]) info = `${escapeHTML(buyList[idx].date)} · ${escapeHTML(buyList[idx].ticker)} (${toNum(buyList[idx].shares).toLocaleString()}주 매수 · CASH 환원)`;
+        else if (type === 'sell' && realizedList[idx]) info = `${escapeHTML(realizedList[idx].date)} · ${escapeHTML(realizedList[idx].ticker)} (${toNum(realizedList[idx].shares) > 0 ? Number(toNum(realizedList[idx].shares)).toLocaleString(undefined, { maximumFractionDigits: 6 }) + '주 ' : ''}매도 · CASH 차감)`;
         else if (type === 'deposit' && depositList[idx]) info = `${escapeHTML(depositList[idx].date)} · ${fmtComma(depositList[idx].amount)} (${escapeHTML(depositList[idx].note || '')})`;
         else if (type === 'dividend' && dividendList[idx]) info = `${escapeHTML(dividendList[idx].date)} · ${escapeHTML(dividendList[idx].ticker)} (배당금)`;
         else if (type === 'tax' && taxList[idx]) info = `${escapeHTML(taxList[idx].date)} · ${escapeHTML(taxList[idx].ticker)} (${isTaxRefund(taxList[idx]) ? '세금 환급' : '세금 출금'})`;
@@ -1916,12 +2305,17 @@
         return;
       }
       if (type === 'buy' && buyList[index]) {
-        const ob = buyList[index], ex = holdings.find(h => normalizeTickerValue(h.ticker) === normalizeTickerValue(ob.ticker));
-        if (ex) { ex.shares = Math.max(0, toNum(ex.shares) - toNum(ob.shares)); if (ex.shares === 0 && ex.ticker !== 'CASH') holdings = holdings.filter(h => h !== ex); }
+        const ob = buyList[index], ex = holdings.find(h => isSameTicker(h.ticker, ob.ticker));
+        const c = holdings.find(h => h.ticker === 'CASH');
+        if (c) { c.curPrice = Math.max(0, toNum(c.curPrice) + getBuyCostUSD(ob, r)); c.avgPrice = c.curPrice; }
+        if (ex) { ex.shares = Math.max(0, Number((toNum(ex.shares) - toNum(ob.shares)).toFixed(6))); if (ex.shares <= 1e-6 && ex.ticker !== 'CASH') holdings = holdings.filter(h => h !== ex); }
         buyList.splice(index, 1);
       } else if (type === 'sell' && realizedList[index]) {
-        const os = realizedList[index], ex = holdings.find(h => normalizeTickerValue(h.ticker) === normalizeTickerValue(os.ticker));
-        if (ex && toNum(os.shares) > 0 && !os._splitId) ex.shares = toNum(ex.shares) + toNum(os.shares);
+        const os = realizedList[index], snap = latestLedgerSim?.sellSnapshots?.[index] || null;
+        const ex = holdings.find(h => isSameTicker(h.ticker, os.ticker));
+        const c = holdings.find(h => h.ticker === 'CASH');
+        if (c && !os._splitId) { c.curPrice = Math.max(0, toNum(c.curPrice) - getSellProceedsUSD(os, r, snap)); c.avgPrice = c.curPrice; }
+        if (ex && toNum(os.shares) > 0 && !os._splitId) ex.shares = Number((toNum(ex.shares) + toNum(os.shares)).toFixed(6));
         realizedList.splice(index, 1);
       } else if (type === 'deposit' && depositList[index]) {
         const d = depositList[index], c = holdings.find(h => h.ticker === 'CASH');
@@ -1967,7 +2361,7 @@
     function changeSplitsPage(p){ currentPageSplits = p; renderSplitsOnly(); }
     function renderHoldingsOnly(){ renderHoldingsUI(getCurrentRate()); }
     function renderBuysOnly(){ renderBuysTable(getCurrentRate()); }
-    function renderRealizedOnly(){ renderRealizedTable(); }
+    function renderRealizedOnly(){ latestLedgerSim = computeChronologicalLedger(); renderRealizedTable(); }
     function renderDepositsOnly(){ renderDepositsTable(getCurrentRate()); }
     function renderDividendsOnly(){ renderDividendsTable(); }
     function renderTaxesOnly(){ renderTaxesTable(); }
@@ -1989,6 +2383,7 @@
       dividendList = (dividendList || []).filter(Boolean).sort((a, b) => new Date(a.date || '1970-01-01') - new Date(b.date || '1970-01-01'));
       taxList = (taxList || []).filter(Boolean).sort((a, b) => new Date(a.date || '1970-01-01') - new Date(b.date || '1970-01-01'));
       splitList = (splitList || []).filter(Boolean);
+      latestLedgerSim = computeChronologicalLedger();
 
       syncTickerDropdown('buysTickerFilter', buyList);
       syncTickerDropdown('realizedTickerFilter', realizedList);
@@ -2070,7 +2465,7 @@
       tb.innerHTML = list.length ? list.map(h => {
         const vk = h.currency === 'USD' ? toNum(h.shares) * toNum(h.curPrice) * rate : toNum(h.shares) * toNum(h.curPrice), w = tot > 0 ? vk / tot * 100 : 0;
         const pr = toNum(h.avgPrice) > 0 ? (((toNum(h.curPrice) - toNum(h.avgPrice)) / toNum(h.avgPrice)) * 100).toFixed(2) : '0.00', isP = Number(pr) >= 0;
-        return `<tr class="border-b border-zinc-800/40"><td class="py-2.5 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-zinc-800/90 text-zinc-200 border border-zinc-700">${escapeHTML(h.category)}</span></td><td class="py-2.5 px-2"><div class="flex items-center gap-1.5">${getTickerDotHTML(h.ticker)}${formatTickerWithDesc(h.ticker, h.name)}</div><div class="mt-1 flex items-center gap-1.5"><div class="w-16 h-1 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(w, 100)}%;background:${getTickerColor(h.ticker)};"></div></div><span class="text-[9px] text-zinc-500 font-num">${w.toFixed(1)}%</span></div></td><td class="py-2.5 px-2 text-right font-num text-zinc-200 font-bold">${toNum(h.shares).toLocaleString()}</td><td class="py-2.5 px-2 text-right text-zinc-300 font-num">${h.currency === 'USD' ? '$' + toNum(h.avgPrice).toFixed(2) : '₩' + Math.round(toNum(h.avgPrice)).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-bold text-white font-num">${h.currency === 'USD' ? '$' + toNum(h.curPrice).toFixed(2) : '₩' + Math.round(toNum(h.curPrice)).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-num font-bold text-white sensitive-amt">₩${Math.round(vk).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-bold font-num ${isP ? 'text-sky-400' : 'text-rose-400'}">${isP ? '+' : ''}${pr}%</td></tr>`;
+        return `<tr class="border-b border-zinc-800/40"><td class="py-2.5 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-zinc-800/90 text-zinc-200 border border-zinc-700">${escapeHTML(h.category)}</span></td><td class="py-2.5 px-2"><div class="flex items-center gap-1.5">${getTickerDotHTML(h.ticker)}${formatTickerWithDesc(h.ticker, h.name)}</div><div class="mt-1 flex items-center gap-1.5"><div class="w-16 h-1 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(w, 100)}%;background:${getTickerColor(h.ticker)};"></div></div><span class="text-[9px] text-zinc-500 font-num">${w.toFixed(1)}%</span></div></td><td class="py-2.5 px-2 text-right font-num text-zinc-200 font-bold">${Number(toNum(h.shares)).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td><td class="py-2.5 px-2 text-right text-zinc-300 font-num">${h.currency === 'USD' ? '$' + toNum(h.avgPrice).toFixed(2) : '₩' + Math.round(toNum(h.avgPrice)).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-bold text-white font-num">${h.currency === 'USD' ? '$' + toNum(h.curPrice).toFixed(2) : '₩' + Math.round(toNum(h.curPrice)).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-num font-bold text-white sensitive-amt">₩${Math.round(vk).toLocaleString()}</td><td class="py-2.5 px-2 text-right font-bold font-num ${isP ? 'text-sky-400' : 'text-rose-400'}">${isP ? '+' : ''}${pr}%</td></tr>`;
       }).join('') : `<tr><td colspan="7" class="text-center py-6 text-zinc-500">검색 결과가 없습니다 🔍</td></tr>`;
     }
 
@@ -2083,24 +2478,25 @@
       if (bg) bg.textContent = (tf !== 'ALL' || q) ? `${f.length}건 · ₩${Math.round(f.reduce((a, b) => a + (b.currency === 'USD' ? toNum(b.shares) * toNum(b.price) * toNum(b.rate, rate) : toNum(b.shares) * toNum(b.price)), 0)).toLocaleString()}` : '';
       const tp = Math.ceil(f.length / PAGE_SIZE) || 1; if (currentPageBuys > tp) currentPageBuys = 1;
       const it = f.slice((currentPageBuys - 1) * PAGE_SIZE, currentPageBuys * PAGE_SIZE);
-      tb.innerHTML = it.length ? it.map(b => { const u = b.currency === 'USD', tu = u ? toNum(b.shares) * toNum(b.price) : 0, tk = u ? tu * toNum(b.rate, rate) : toNum(b.shares) * toNum(b.price); return `<tr class="border-b border-zinc-800/40"><td class="py-2 px-1.5 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(b.date)}</td><td class="py-2 px-1.5 font-bold text-white whitespace-nowrap"><span class="inline-flex items-center gap-1.5">${getTickerDotHTML(b.ticker)}${escapeHTML(b.ticker)}</span></td><td class="py-2 px-1.5 text-right font-num text-zinc-200">${toNum(b.shares).toLocaleString()}</td><td class="py-2 px-1.5 text-right text-zinc-300 font-num">${u ? '$' + toNum(b.price).toFixed(2) : '₩' + Math.round(toNum(b.price)).toLocaleString()}</td><td class="py-2 px-1.5 text-right text-slate-200 font-num">${u ? `<span class="sensitive-amt">$${tu.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>` : '-'}</td><td class="py-2 px-1.5 text-right font-bold text-white font-num sensitive-amt">₩${Math.round(tk).toLocaleString()}</td><td class="py-2 px-1.5 text-zinc-400 truncate max-w-[72px]" title="${escapeHTML(b.note || '-')}">${escapeHTML(b.note || '-')}</td><td class="py-2 px-1.5 text-center">${getActionButtonsHTML('buy', b.i)}</td></tr>`; }).join('') : `<tr><td colspan="8" class="text-center py-6 text-zinc-500">매수 내역이 없습니다 ☕</td></tr>`;
+      tb.innerHTML = it.length ? it.map(b => { const u = b.currency === 'USD', tu = u ? toNum(b.shares) * toNum(b.price) : 0, tk = u ? tu * toNum(b.rate, rate) : toNum(b.shares) * toNum(b.price); return `<tr class="border-b border-zinc-800/40"><td class="py-2 px-1.5 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(b.date)}</td><td class="py-2 px-1.5 font-bold text-white whitespace-nowrap"><span class="inline-flex items-center gap-1.5">${getTickerDotHTML(b.ticker)}${escapeHTML(b.ticker)}</span></td><td class="py-2 px-1.5 text-right font-num text-zinc-200">${Number(toNum(b.shares)).toLocaleString(undefined, { maximumFractionDigits: 4 })}</td><td class="py-2 px-1.5 text-right text-zinc-300 font-num">${u ? '$' + toNum(b.price).toFixed(2) : '₩' + Math.round(toNum(b.price)).toLocaleString()}</td><td class="py-2 px-1.5 text-right text-slate-200 font-num">${u ? `<span class="sensitive-amt">$${tu.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>` : '-'}</td><td class="py-2 px-1.5 text-right font-bold text-white font-num sensitive-amt">₩${Math.round(tk).toLocaleString()}</td><td class="py-2 px-1.5 text-zinc-400 truncate max-w-[72px]" title="${escapeHTML(b.note || '-')}">${escapeHTML(b.note || '-')}</td><td class="py-2 px-1.5 text-center">${getActionButtonsHTML('buy', b.i)}</td></tr>`; }).join('') : `<tr><td colspan="8" class="text-center py-6 text-zinc-500">매수 내역이 없습니다 ☕</td></tr>`;
       renderPaginationUI('buysPaginationBar', currentPageBuys, tp, 'changeBuysPage');
     }
 
-    /* 🌟 매도 장부(실현손익 확정 장부) - 거래 수량 열 표기 추가 🌟 */
+    /* 🌟 실현손익 확정 장부 - 수량 & 매도금액(항상 + 현금유입) & 확정손익 표기 🌟 */
     function renderRealizedTable() {
       const tb = document.getElementById('realizedTableBody'); if (!tb) return;
       const tf = document.getElementById('realizedTickerFilter')?.value || 'ALL', q = (document.getElementById('realizedSearchInput')?.value || '').toLowerCase().trim();
       if (lastFilterState.realized !== `${tf}|${q}`) { currentPageRealized = 1; lastFilterState.realized = `${tf}|${q}`; }
-      let run = 0; const f = realizedList.map((r, i) => { run += toNum(r.net); return { ...r, run, i }; }).sort((a, b) => new Date(b.date) - new Date(a.date)).filter(r => (tf === 'ALL' || normalizeTickerValue(r.ticker) === tf) && (!q || (r.ticker || '').toLowerCase().includes(q) || (r.note || '').toLowerCase().includes(q) || (r.date || '').includes(q)));
+      const snaps = latestLedgerSim?.sellSnapshots || {};
+      let run = 0; const f = realizedList.map((r, i) => { run += toNum(r.net); return { ...r, run, i, proceedsKRW: snaps[i]?.proceedsKRW ?? Math.max(0, toNum(r.gross)) }; }).sort((a, b) => new Date(b.date) - new Date(a.date)).filter(r => (tf === 'ALL' || normalizeTickerValue(r.ticker) === tf) && (!q || (r.ticker || '').toLowerCase().includes(q) || (r.note || '').toLowerCase().includes(q) || (r.date || '').includes(q)));
       const bg = document.getElementById('realizedFilterResultBadge');
       if (bg) { if (tf !== 'ALL' || q) { const s = f.reduce((a, r) => a + toNum(r.net), 0); bg.textContent = `${f.length}건 · ${s >= 0 ? '+₩' : '-₩'}${Math.abs(Math.round(s)).toLocaleString()}`; } else bg.textContent = ''; }
       const tp = Math.ceil(f.length / PAGE_SIZE) || 1; if (currentPageRealized > tp) currentPageRealized = 1;
       const it = f.slice((currentPageRealized - 1) * PAGE_SIZE, currentPageRealized * PAGE_SIZE);
       tb.innerHTML = it.length ? it.map(r => {
-        const n = toNum(r.net), g = toNum(r.gross), p = n >= 0, sh = toNum(r.shares, 0);
+        const n = toNum(r.net), p = n >= 0, sh = toNum(r.shares, 0), prK = Math.max(0, Math.round(toNum(r.proceedsKRW, 0)));
         const shTxt = sh > 0 ? Number(sh).toLocaleString(undefined, { maximumFractionDigits: 6 }) : '-';
-        return `<tr class="border-b border-zinc-800/40"><td class="py-2 px-1.5 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(r.date)}</td><td class="py-2 px-1.5 font-bold text-white whitespace-nowrap"><span class="inline-flex items-center gap-1.5">${getTickerDotHTML(r.ticker)}${escapeHTML(r.ticker)}</span></td><td class="py-2 px-1.5 text-right font-num text-zinc-200 whitespace-nowrap">${shTxt}</td><td class="py-2 px-1.5 text-right text-zinc-300 font-num sensitive-amt whitespace-nowrap">${g < 0 ? '-₩' : '₩'}${Math.abs(Math.round(g)).toLocaleString()}</td><td class="py-2 px-1.5 text-right font-bold ${p ? 'text-sky-400' : 'text-rose-400'} font-num sensitive-amt whitespace-nowrap">${p ? '+₩' : '-₩'}${Math.abs(Math.round(n)).toLocaleString()}</td><td class="py-2 px-1.5 text-right text-zinc-400 font-num sensitive-amt whitespace-nowrap">${r.run < 0 ? '-₩' : '₩'}${Math.abs(Math.round(r.run)).toLocaleString()}</td><td class="py-2 px-1.5 text-zinc-400 truncate max-w-[72px]" title="${escapeHTML(r.note || '-')}">${escapeHTML(r.note || '-')}</td><td class="py-2 px-1.5 text-center">${getActionButtonsHTML('sell', r.i)}</td></tr>`;
+        return `<tr class="border-b border-zinc-800/40"><td class="py-2 px-1.5 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(r.date)}</td><td class="py-2 px-1.5 font-bold text-white whitespace-nowrap"><span class="inline-flex items-center gap-1.5">${getTickerDotHTML(r.ticker)}${escapeHTML(r.ticker)}</span></td><td class="py-2 px-1.5 text-right font-num text-zinc-200 whitespace-nowrap">${shTxt}</td><td class="py-2 px-1.5 text-right text-emerald-300 font-bold font-num sensitive-amt whitespace-nowrap">${prK > 0 ? '+₩' + prK.toLocaleString() : '-'}</td><td class="py-2 px-1.5 text-right font-bold ${p ? 'text-sky-400' : 'text-rose-400'} font-num sensitive-amt whitespace-nowrap">${p ? '+₩' : '-₩'}${Math.abs(Math.round(n)).toLocaleString()}</td><td class="py-2 px-1.5 text-right text-zinc-400 font-num sensitive-amt whitespace-nowrap">${r.run < 0 ? '-₩' : '₩'}${Math.abs(Math.round(r.run)).toLocaleString()}</td><td class="py-2 px-1.5 text-zinc-400 truncate max-w-[72px]" title="${escapeHTML(r.note || '-')}">${escapeHTML(r.note || '-')}</td><td class="py-2 px-1.5 text-center">${getActionButtonsHTML('sell', r.i)}</td></tr>`;
       }).join('') : `<tr><td colspan="8" class="text-center py-6 text-zinc-500">매도 내역이 없습니다 ☕</td></tr>`;
       renderPaginationUI('realizedPaginationBar', currentPageRealized, tp, 'changeRealizedPage');
     }
@@ -2127,7 +2523,6 @@
       renderPaginationUI('dividendsPaginationBar', currentPageDividends, tp, 'changeDividendsPage');
     }
 
-    /* 🌟 외화 세금 출금/환급 양방향 장부 렌더링 🌟 */
     function renderTaxesTable() {
       const tb = document.getElementById('taxesTableBody'); if (!tb) return;
       const tf = document.getElementById('taxesTypeFilter')?.value || 'ALL', q = (document.getElementById('taxesSearchInput')?.value || '').toLowerCase().trim(), rate = getCurrentRate();
@@ -2156,11 +2551,12 @@
       renderPaginationUI('taxesPaginationBar', currentPageTaxes, tp, 'changeTaxesPage');
     }
 
-    /* [제7장부] 액면병합 / 분할 이력 장부 렌더링 */
     function formatSplitChangeCell(s) {
       const p = [];
       if (s.holdingSnapshot && s.holdingSnapshot.beforeShares !== undefined) {
         p.push(`<span class="text-zinc-400">${toNum(s.holdingSnapshot.beforeShares).toLocaleString()}주</span> ➜ <strong class="text-white">${toNum(s.holdingSnapshot.afterShares).toLocaleString()}주</strong>`);
+      } else if (s.isFullCashout) {
+        p.push(`<span class="text-zinc-400">${toNum(s.oldRatio).toLocaleString()}주</span> ➜ <strong class="text-amber-300">0주 (전량 정리)</strong>`);
       }
       if (toNum(s.adjustedBuysCount) > 0) p.push(`<span class="text-purple-300 text-[10px]">매수 ${toNum(s.adjustedBuysCount)}건 보정</span>`);
       return p.length ? p.join(' <span class="text-zinc-600">·</span> ') : '<span class="text-zinc-500">-</span>';
@@ -2169,7 +2565,7 @@
       const amt = toNum(s.cashInLieu, 0);
       if (amt <= 0) return '<span class="text-zinc-600">-</span>';
       const txt = s.currency === 'KRW' ? `₩${Math.round(amt).toLocaleString()}` : `$${amt.toFixed(2)}`;
-      const frac = toNum(s.fracShares) > 0 ? ` <span class="text-zinc-400 text-[10px]">(단주 ${toNum(s.fracShares)}주)</span>` : '';
+      const frac = toNum(s.fracShares) > 0 ? ` <span class="text-zinc-400 text-[10px]">(${toNum(s.fracShares)}주)</span>` : '';
       return `<span class="text-emerald-400 font-bold sensitive-amt">${txt}</span>${frac}`;
     }
     function getSplitActionButtonsHTML(idx, sp = true) {
@@ -2187,7 +2583,7 @@
         const t = normalizeTickerValue(s.ticker);
         if (tf !== 'ALL' && t !== tf) return false;
         if (!q) return true;
-        return t.toLowerCase().includes(q) || (s.note || '').toLowerCase().includes(q) || (s.date || '').includes(q) || `${s.oldRatio}:${s.newRatio}`.includes(q) || (s.type === 'REVERSE' ? '액면병합 병합' : '액면분할 분할').includes(q);
+        return t.toLowerCase().includes(q) || (s.note || '').toLowerCase().includes(q) || (s.date || '').includes(q) || `${s.oldRatio}:${s.newRatio}`.includes(q) || (s.isFullCashout ? '전량 강제매각' : (s.type === 'REVERSE' ? '액면병합 병합' : '액면분할 분할')).includes(q);
       });
       const bg = document.getElementById('splitsFilterResultBadge');
       if (bg) {
@@ -2199,10 +2595,10 @@
       const tp = Math.ceil(f.length / PAGE_SIZE) || 1; if (currentPageSplits > tp) currentPageSplits = 1;
       const it = f.slice((currentPageSplits - 1) * PAGE_SIZE, currentPageSplits * PAGE_SIZE);
       tb.innerHTML = it.length ? it.map(s => {
-        const rev = s.type === 'REVERSE', cls = rev ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-sky-500/20 text-sky-300 border-sky-400/30';
+        const rev = s.type === 'REVERSE', cls = s.isFullCashout ? 'bg-amber-500/20 text-amber-300 border-amber-400/30' : (rev ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-sky-500/20 text-sky-300 border-sky-400/30');
         return `<tr class="border-b border-zinc-800/40">
           <td class="py-2 px-2 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(s.date)}</td>
-          <td class="py-2 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls}">${rev ? '병합' : '분할'} ${s.oldRatio}:${s.newRatio}</span></td>
+          <td class="py-2 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls}">${s.isFullCashout ? `전량매각 ${s.oldRatio}➜0` : `${rev ? '병합' : '분할'} ${s.oldRatio}:${s.newRatio}`}</span></td>
           <td class="py-2 px-2 font-bold text-white whitespace-nowrap"><span class="inline-flex items-center gap-1.5">${getTickerDotHTML(s.ticker)}${escapeHTML(s.ticker)}</span></td>
           <td class="py-2 px-2 text-right font-num whitespace-nowrap">${formatSplitChangeCell(s)}</td>
           <td class="py-2 px-2 text-right font-num whitespace-nowrap">${formatSplitCashCell(s)}</td>
@@ -2215,17 +2611,19 @@
 
     function openFullHistoryModal(type) {
       activeFullModalType = type;
-      const tt = document.getElementById('fullModalTitle'), c = document.getElementById('fullModalContentArea'), cn = document.getElementById('fullModalCountText'), r = getCurrentRate();
+      const tt = document.getElementById('fullModalTitle'), sub = document.getElementById('fullModalSub'), c = document.getElementById('fullModalContentArea'), cn = document.getElementById('fullModalCountText'), r = getCurrentRate();
+      if (sub) sub.textContent = type === 'holdings' ? '종목별 현재가(또는 CASH 금액)를 직접 수정하면 즉시 반영 및 클라우드 저장됩니다 ⚡' : '최신순으로 정렬된 전체 기록입니다 (연필 아이콘으로 바로 편집 가능)';
       let h = '';
       if (type === 'holdings') {
-        tt.textContent = '보유 자산 잔고 (전체)'; cn.textContent = `총 ${holdings.length}종목`;
-        h = `<table class="w-full text-left text-xs zebra-table"><tbody class="divide-y divide-zinc-800">${holdings.map(x => `<tr><td class="py-2 px-3">${formatTickerWithDesc(x.ticker, x.name)}</td><td class="py-2 px-3 text-right font-num">${toNum(x.shares).toLocaleString()}주</td><td class="py-2 px-3 text-right text-sky-400 font-bold font-num sensitive-amt">₩${Math.round(x.currency === 'USD' ? toNum(x.shares) * toNum(x.curPrice) * r : toNum(x.shares) * toNum(x.curPrice)).toLocaleString()}</td><td class="py-2 px-3 text-zinc-400">${escapeHTML(x.note || '-')}</td></tr>`).join('')}</tbody></table>`;
+        tt.textContent = '보유 자산 잔고 전체보기 & 현재가 관리'; cn.textContent = `총 ${holdings.length}종목`;
+        h = `<table class="w-full text-left text-xs zebra-table"><thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold text-[11px]"><th class="py-2 px-3">구분</th><th class="py-2 px-3">종목</th><th class="py-2 px-3 text-right">보유량</th><th class="py-2 px-3 text-right">평단가</th><th class="py-2 px-3 text-right">현재가 (직접 수정 ✏️)</th><th class="py-2 px-3 text-right">평가금액(₩)</th><th class="py-2 px-3">비고</th></tr></thead><tbody class="divide-y divide-zinc-800">${holdings.map((x, idx) => { const vk = x.currency === 'USD' ? toNum(x.shares) * toNum(x.curPrice) * r : toNum(x.shares) * toNum(x.curPrice); return `<tr><td class="py-2 px-3 text-zinc-400 whitespace-nowrap">${escapeHTML(x.category)}</td><td class="py-2 px-3 whitespace-nowrap">${formatTickerWithDesc(x.ticker, x.name)}</td><td class="py-2 px-3 text-right font-num text-zinc-200 whitespace-nowrap">${Number(toNum(x.shares)).toLocaleString(undefined, { maximumFractionDigits: 4 })}주</td><td class="py-2 px-3 text-right font-num text-zinc-400 whitespace-nowrap">${x.currency === 'USD' ? '$' + toNum(x.avgPrice).toFixed(2) : '₩' + Math.round(toNum(x.avgPrice)).toLocaleString()}</td><td class="py-2 px-3 text-right whitespace-nowrap"><span class="text-zinc-500 mr-1">${x.currency === 'USD' ? '$' : '₩'}</span><input type="number" step="any" value="${toNum(x.curPrice)}" onchange="updateHoldingCurPrice(${idx}, this.value)" class="w-24 bg-zinc-900 border border-zinc-700 focus:border-sky-400 rounded px-2 py-1 text-right text-white font-num font-bold focus:outline-none"></td><td class="py-2 px-3 text-right text-sky-400 font-bold font-num sensitive-amt whitespace-nowrap">₩${Math.round(vk).toLocaleString()}</td><td class="py-2 px-3 text-zinc-400">${escapeHTML(x.note || '-')}</td></tr>`; }).join('')}</tbody></table>`;
       } else if (type === 'buys') {
         tt.textContent = '매수 거래 장부 (전체)'; cn.textContent = `총 ${buyList.length}건`;
         h = `<table class="w-full text-left text-xs zebra-table"><tbody class="divide-y divide-zinc-800">${buyList.map((b, i) => ({ ...b, i })).sort((a, b) => new Date(b.date) - new Date(a.date)).map(b => `<tr><td class="py-2 px-3 text-zinc-400 font-num">${escapeHTML(b.date)}</td><td class="py-2 px-3">${formatTickerWithDesc(b.ticker, b.name)}</td><td class="py-2 px-3 text-right font-num">${toNum(b.shares).toLocaleString()}주</td><td class="py-2 px-3 text-right text-white font-bold font-num sensitive-amt">₩${Math.round(b.currency === 'USD' ? toNum(b.shares) * toNum(b.price) * toNum(b.rate, r) : toNum(b.shares) * toNum(b.price)).toLocaleString()}</td><td class="py-2 px-3 text-center">${getActionButtonsHTML('buy', b.i, false)}</td></tr>`).join('')}</tbody></table>`;
       } else if (type === 'realized') {
         tt.textContent = '실현손익 확정 장부 (전체)'; cn.textContent = `총 ${realizedList.length}건`;
-        h = `<table class="w-full text-left text-xs zebra-table"><thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold text-[11px]"><th class="py-2 px-3">매도일자</th><th class="py-2 px-3">종목</th><th class="py-2 px-3 text-right">수량</th><th class="py-2 px-3 text-right">매매손익</th><th class="py-2 px-3 text-right">확정손익</th><th class="py-2 px-3">비고</th><th class="py-2 px-3 text-center">수정 / 삭제</th></tr></thead><tbody class="divide-y divide-zinc-800">${realizedList.map((x, i) => ({ ...x, i })).sort((a, b) => new Date(b.date) - new Date(a.date)).map(x => { const sh = toNum(x.shares, 0), g = toNum(x.gross), n = toNum(x.net); return `<tr><td class="py-2 px-3 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(x.date)}</td><td class="py-2 px-3 font-bold text-white whitespace-nowrap">${escapeHTML(x.ticker)}</td><td class="py-2 px-3 text-right font-num text-zinc-200 whitespace-nowrap">${sh > 0 ? Number(sh).toLocaleString(undefined, { maximumFractionDigits: 6 }) + '주' : '-'}</td><td class="py-2 px-3 text-right text-zinc-300 font-num sensitive-amt whitespace-nowrap">${g < 0 ? '-₩' : '₩'}${Math.abs(Math.round(g)).toLocaleString()}</td><td class="py-2 px-3 text-right font-bold font-num sensitive-amt whitespace-nowrap ${n >= 0 ? 'text-sky-400' : 'text-rose-400'}">${n >= 0 ? '+₩' : '-₩'}${Math.abs(Math.round(n)).toLocaleString()}</td><td class="py-2 px-3 text-zinc-400">${escapeHTML(x.note || '-')}</td><td class="py-2 px-3 text-center whitespace-nowrap">${getActionButtonsHTML('sell', x.i, false)}</td></tr>`; }).join('')}</tbody></table>`;
+        const snaps = latestLedgerSim?.sellSnapshots || {};
+        h = `<table class="w-full text-left text-xs zebra-table"><thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold text-[11px]"><th class="py-2 px-3">매도일자</th><th class="py-2 px-3">종목</th><th class="py-2 px-3 text-right">수량</th><th class="py-2 px-3 text-right">매도금액(₩)</th><th class="py-2 px-3 text-right">확정손익</th><th class="py-2 px-3">비고</th><th class="py-2 px-3 text-center">수정 / 삭제</th></tr></thead><tbody class="divide-y divide-zinc-800">${realizedList.map((x, i) => ({ ...x, i, proceedsKRW: snaps[i]?.proceedsKRW ?? Math.max(0, toNum(x.gross)) })).sort((a, b) => new Date(b.date) - new Date(a.date)).map(x => { const sh = toNum(x.shares, 0), prK = Math.max(0, Math.round(toNum(x.proceedsKRW, 0))), n = toNum(x.net); return `<tr><td class="py-2 px-3 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(x.date)}</td><td class="py-2 px-3 font-bold text-white whitespace-nowrap">${escapeHTML(x.ticker)}</td><td class="py-2 px-3 text-right font-num text-zinc-200 whitespace-nowrap">${sh > 0 ? Number(sh).toLocaleString(undefined, { maximumFractionDigits: 6 }) + '주' : '-'}</td><td class="py-2 px-3 text-right text-emerald-300 font-bold font-num sensitive-amt whitespace-nowrap">${prK > 0 ? '+₩' + prK.toLocaleString() : '-'}</td><td class="py-2 px-3 text-right font-bold font-num sensitive-amt whitespace-nowrap ${n >= 0 ? 'text-sky-400' : 'text-rose-400'}">${n >= 0 ? '+₩' : '-₩'}${Math.abs(Math.round(n)).toLocaleString()}</td><td class="py-2 px-3 text-zinc-400">${escapeHTML(x.note || '-')}</td><td class="py-2 px-3 text-center whitespace-nowrap">${getActionButtonsHTML('sell', x.i, false)}</td></tr>`; }).join('')}</tbody></table>`;
       } else if (type === 'deposits') {
         tt.textContent = '현금 입출금 장부 (전체)'; cn.textContent = `총 ${depositList.length}건`;
         h = `<table class="w-full text-left text-xs zebra-table"><tbody class="divide-y divide-zinc-800">${depositList.map((d, i) => ({ ...d, i })).sort((a, b) => new Date(b.date) - new Date(a.date)).map(d => `<tr><td class="py-2 px-3 text-zinc-400 font-num">${escapeHTML(d.date)}</td><td class="py-2 px-3">${d.type === 'WITHDRAW' ? '출금' : '입금'}</td><td class="py-2 px-3 text-right font-bold font-num sensitive-amt">₩${Math.round(d.currency === 'KRW' ? toNum(d.amount) : toNum(d.amount) * r).toLocaleString()}</td><td class="py-2 px-3 text-zinc-400">${escapeHTML(d.note || '-')}</td><td class="py-2 px-3 text-center">${getActionButtonsHTML('deposit', d.i, false)}</td></tr>`).join('')}</tbody></table>`;
@@ -2238,12 +2636,12 @@
       } else if (type === 'splits') {
         tt.textContent = '액면병합 / 분할 이력 장부 (전체)'; cn.textContent = `총 ${splitList.length}건`;
         const sr = (splitList || []).map((s, i) => ({ ...s, i })).sort((a, b) => new Date(b.date || '1970-01-01') - new Date(a.date || '1970-01-01') || (b.i - a.i));
-        h = sr.length ? `<table class="w-full text-left text-xs zebra-table"><thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold text-[11px]"><th class="py-2 px-3">기준일</th><th class="py-2 px-3">구분·비율</th><th class="py-2 px-3">종목</th><th class="py-2 px-3 text-right">수량 변동</th><th class="py-2 px-3 text-right">강제 매각대금</th><th class="py-2 px-3">비고</th><th class="py-2 px-3 text-center">수정 / 복구</th></tr></thead><tbody class="divide-y divide-zinc-800">${sr.map(s => { const rev = s.type === 'REVERSE', cls = rev ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-sky-500/20 text-sky-300 border-sky-400/30'; return `<tr><td class="py-2.5 px-3 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(s.date)}</td><td class="py-2.5 px-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls}">${rev ? '병합' : '분할'} ${s.oldRatio}:${s.newRatio}</span></td><td class="py-2.5 px-3 font-bold text-white whitespace-nowrap">${escapeHTML(s.ticker)}</td><td class="py-2.5 px-3 text-right font-num whitespace-nowrap">${formatSplitChangeCell(s)}</td><td class="py-2.5 px-3 text-right font-num whitespace-nowrap">${formatSplitCashCell(s)}</td><td class="py-2.5 px-3 text-zinc-400">${escapeHTML(s.note || '-')}</td><td class="py-2.5 px-3 text-center whitespace-nowrap">${getSplitActionButtonsHTML(s.i, false)}</td></tr>`; }).join('')}</tbody></table>` : `<div class="text-center py-10 text-zinc-500 text-xs">기록된 액면병합 / 분할 이력이 없습니다 ☕</div>`;
+        h = sr.length ? `<table class="w-full text-left text-xs zebra-table"><thead><tr class="border-b border-zinc-800 text-zinc-400 font-bold text-[11px]"><th class="py-2 px-3">기준일</th><th class="py-2 px-3">구분·비율</th><th class="py-2 px-3">종목</th><th class="py-2 px-3 text-right">수량 변동</th><th class="py-2 px-3 text-right">강제 매각대금</th><th class="py-2 px-3">비고</th><th class="py-2 px-3 text-center">수정 / 복구</th></tr></thead><tbody class="divide-y divide-zinc-800">${sr.map(s => { const rev = s.type === 'REVERSE', cls = s.isFullCashout ? 'bg-amber-500/20 text-amber-300 border-amber-400/30' : (rev ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-sky-500/20 text-sky-300 border-sky-400/30'); return `<tr><td class="py-2.5 px-3 text-zinc-400 font-num whitespace-nowrap">${escapeHTML(s.date)}</td><td class="py-2.5 px-3 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${cls}">${s.isFullCashout ? `전량매각 ${s.oldRatio}➜0` : `${rev ? '병합' : '분할'} ${s.oldRatio}:${s.newRatio}`}</span></td><td class="py-2.5 px-3 font-bold text-white whitespace-nowrap">${escapeHTML(s.ticker)}</td><td class="py-2.5 px-3 text-right font-num whitespace-nowrap">${formatSplitChangeCell(s)}</td><td class="py-2.5 px-3 text-right font-num whitespace-nowrap">${formatSplitCashCell(s)}</td><td class="py-2.5 px-3 text-zinc-400">${escapeHTML(s.note || '-')}</td><td class="py-2.5 px-3 text-center whitespace-nowrap">${getSplitActionButtonsHTML(s.i, false)}</td></tr>`; }).join('')}</tbody></table>` : `<div class="text-center py-10 text-zinc-500 text-xs">기록된 액면병합 / 분할 이력이 없습니다 ☕</div>`;
       }
       c.innerHTML = h; openModal('fullHistoryModal');
     }
 
-    /* 8. 투자 차트 5종 & 폼 제출 5종 */
+    /* 8. 투자 차트 5종 & 방식 B 현금흐름 폼 제출 5종 */
     function renderDonutChart(rate = getCurrentRate()) {
       const c = document.getElementById('portfolioDonutChart'); if (!c) return; Chart.getChart(c)?.destroy();
       let lb = [], dt = [];
@@ -2288,8 +2686,8 @@
     function renderTickerProfitChart(ov) {
       const c = document.getElementById('tickerProfitChart'); if (!c) return; Chart.getChart(c)?.destroy();
       const rate = getCurrentRate(), mp = {};
-      realizedList.forEach(r => { const t = normalizeTickerValue(r.ticker); if (!mp[t]) mp[t] = { ticker: t, totalNet: 0, count: 0, displayName: t }; mp[t].totalNet += toNum(r.net); mp[t].count++; });
-      dividendList.forEach(v => { const t = normalizeTickerValue(v.ticker), k = `${t} [배당]`; if (!mp[k]) mp[k] = { ticker: t, totalNet: 0, count: 0, displayName: k }; mp[k].totalNet += v.currency === 'KRW' ? toNum(v.amount) : toNum(v.amount) * toNum(v.rate, rate); mp[k].count++; });
+      realizedList.forEach(r => { const t = getCanonicalTickerKey(r.ticker) || normalizeTickerValue(r.ticker); if (!mp[t]) mp[t] = { ticker: t, totalNet: 0, count: 0, displayName: t }; mp[t].totalNet += toNum(r.net); mp[t].count++; });
+      dividendList.forEach(v => { const t = getCanonicalTickerKey(v.ticker) || normalizeTickerValue(v.ticker), k = `${t} [배당]`; if (!mp[k]) mp[k] = { ticker: t, totalNet: 0, count: 0, displayName: k }; mp[k].totalNet += v.currency === 'KRW' ? toNum(v.amount) : toNum(v.amount) * toNum(v.rate, rate); mp[k].count++; });
       const sr = Object.values(mp).sort((a, b) => b.totalNet - a.totalNet), pos = sr.filter(x => x.totalNet > 0);
       const ct = document.getElementById('donutCenterTotalProfit'); if (ct) { ct.textContent = (ov >= 0 ? '+₩' : '-₩') + Math.abs(Math.round(ov / 10000)) + '만'; ct.className = `text-base font-black font-num mt-0.5 sensitive-amt ${ov >= 0 ? 'text-sky-400' : 'text-rose-400'}`; }
       tickerProfitChartInstance = new Chart(c.getContext('2d'), { type: 'doughnut', data: { labels: pos.length ? pos.map(x => x.displayName) : ['없음'], datasets: [{ data: pos.length ? pos.map(x => x.totalNet) : [1], backgroundColor: pos.length ? pos.map(x => getTickerColor(x.ticker)) : ['#27272a'], borderColor: '#141416', borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '73%', plugins: { legend: { display: false }, tooltip: getDarkGlassTooltip() } } });
@@ -2300,34 +2698,54 @@
     function switchMonthlyYear(y) { currentMonthlyYearFilter = y; renderMonthlyYearTabs(); renderMonthlyDetailChart(); }
     function toggleDonutLevel(l) { donutLevel = l; document.getElementById('btnLevel1').className = l === 1 ? "px-2.5 py-1 rounded-md font-bold bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black shadow-sm" : "px-2.5 py-1 rounded-md font-medium text-zinc-400 hover:text-white"; document.getElementById('btnLevel2').className = l === 2 ? "px-2.5 py-1 rounded-md font-bold bg-gradient-to-r from-slate-200 via-white to-slate-300 text-black shadow-sm" : "px-2.5 py-1 rounded-md font-medium text-zinc-400 hover:text-white"; renderDonutChart(getCurrentRate()); }
 
+    /* 🌟 방식 B 매수: 보유잔고 가산 + 대기현금(CASH) 자동 차감 🌟 */
     function handleBuySubmit(e) {
       e.preventDefault();
       const curr = document.getElementById('buyCurrency').value, price = toNum(document.getElementById('buyPrice').value), shares = toNum(document.getElementById('buyShares').value);
       const ticker = normalizeTickerValue(document.getElementById('buyTicker').value), name = document.getElementById('buyName').value.trim() || ticker;
       const category = document.getElementById('buyCategory').value, date = document.getElementById('buyDate').value || new Date().toISOString().split('T')[0];
-      const note = document.getElementById('buyNote').value.trim() || '분할매수', rate = curr === 'USD' ? toNum(document.getElementById('buyRate').value, getCurrentRate()) : 1;
+      const note = document.getElementById('buyNote').value.trim() || '분할매수', tr = getCurrentRate(), rate = curr === 'USD' ? toNum(document.getElementById('buyRate').value, tr) : 1;
+      const rec = { date, category, ticker, name, shares, price, currency: curr, rate, note };
+      const c = holdings.find(h => h.ticker === 'CASH');
       if (editState.type === 'buy' && buyList[editState.index]) {
-        const ob = buyList[editState.index], oh = holdings.find(h => normalizeTickerValue(h.ticker) === normalizeTickerValue(ob.ticker));
-        if (oh) { const rem = Math.max(0, toNum(oh.shares) - toNum(ob.shares)); oh.avgPrice = rem > 0 ? Math.max(0, (toNum(oh.shares) * toNum(oh.avgPrice) - toNum(ob.shares) * toNum(ob.price)) / rem) : 0; oh.shares = rem; if (rem === 0 && oh.ticker !== 'CASH' && normalizeTickerValue(ob.ticker) !== ticker) holdings = holdings.filter(h => h !== oh); }
-        buyList[editState.index] = { date, category, ticker, name, shares, price, currency: curr, rate, note };
-      } else buyList.push({ date, category, ticker, name, shares, price, currency: curr, rate, note });
-      let ex = holdings.find(h => normalizeTickerValue(h.ticker) === ticker);
-      if (ex) { const tO = toNum(ex.shares) * toNum(ex.avgPrice); ex.shares = toNum(ex.shares) + shares; ex.avgPrice = ex.shares > 0 ? (tO + shares * price) / ex.shares : price; ex.curPrice = price; ex.name = name; ex.category = category; ex.currency = curr; }
+        const ob = buyList[editState.index], oh = holdings.find(h => isSameTicker(h.ticker, ob.ticker));
+        if (c) c.curPrice = Math.max(0, toNum(c.curPrice) + getBuyCostUSD(ob, tr));
+        if (oh) { const rem = Math.max(0, Number((toNum(oh.shares) - toNum(ob.shares)).toFixed(6))); oh.avgPrice = rem > 0 ? Math.max(0, (toNum(oh.shares) * toNum(oh.avgPrice) - toNum(ob.shares) * toNum(ob.price)) / rem) : 0; oh.shares = rem; if (rem <= 1e-6 && oh.ticker !== 'CASH' && !isSameTicker(ob.ticker, ticker)) holdings = holdings.filter(h => h !== oh); }
+        buyList[editState.index] = rec;
+      } else buyList.push(rec);
+      if (c) { c.curPrice = Math.max(0, toNum(c.curPrice) - getBuyCostUSD(rec, tr)); c.avgPrice = c.curPrice; }
+      let ex = holdings.find(h => isSameTicker(h.ticker, ticker));
+      if (ex) { const tO = toNum(ex.shares) * toNum(ex.avgPrice); ex.shares = Number((toNum(ex.shares) + shares).toFixed(6)); ex.avgPrice = ex.shares > 0 ? (tO + shares * price) / ex.shares : price; ex.curPrice = price; ex.name = name; ex.category = category; ex.currency = curr; }
       else holdings.push({ category, ticker, name, shares, avgPrice: price, curPrice: price, currency: curr, target: 0, note });
       editState = { type: null, index: null }; closeModal('buyModal'); renderAll(); scheduleCloudAutoSave(); if (activeFullModalType) openFullHistoryModal(activeFullModalType);
     }
+
+    /* 🌟 방식 B 매도: 보유잔고 차감 + 매도대금(수량×단가) 대기현금(CASH) 자동 입금 🌟 */
     function handleSellSubmit(e) {
       e.preventDefault();
       const date = (document.getElementById('sellDate').value || '').trim() || new Date().toISOString().split('T')[0], ticker = normalizeTickerValue(document.getElementById('sellTicker').value);
       const shares = toNum(document.getElementById('sellShares').value), curr = document.getElementById('sellCurrency')?.value || 'USD', pr = toNum(document.getElementById('sellPrice')?.value, 0);
-      const rate = curr === 'USD' ? toNum(document.getElementById('sellRate')?.value, getCurrentRate()) : 1, fee = toNum(document.getElementById('sellFee')?.value, 0);
+      const tr = getCurrentRate(), rate = curr === 'USD' ? toNum(document.getElementById('sellRate')?.value, tr) : 1, fee = toNum(document.getElementById('sellFee')?.value, 0);
       const gross = toNum(document.getElementById('sellGrossProfit').value), net = toNum(document.getElementById('sellNetProfit').value), note = document.getElementById('sellNote').value.trim() || '수익실현';
       const rec = { date, ticker, shares, gross, net, note, currency: curr, rate }; if (pr > 0) rec.price = pr; if (fee > 0) rec.fee = fee;
-      if (editState.type === 'sell' && realizedList[editState.index]) { const os = realizedList[editState.index], oh = holdings.find(h => normalizeTickerValue(h.ticker) === normalizeTickerValue(os.ticker)); if (oh && toNum(os.shares) > 0 && !os._splitId) oh.shares = toNum(oh.shares) + toNum(os.shares); if (os._splitId) rec._splitId = os._splitId; realizedList[editState.index] = rec; }
-      else realizedList.push(rec);
-      const ex = holdings.find(h => normalizeTickerValue(h.ticker) === ticker); if (ex && shares > 0 && !rec._splitId) { ex.shares = Math.max(0, toNum(ex.shares) - shares); if (ex.shares === 0 && ex.ticker !== 'CASH') holdings = holdings.filter(h => h !== ex); }
+      const c = holdings.find(h => h.ticker === 'CASH');
+      if (editState.type === 'sell' && realizedList[editState.index]) {
+        const os = realizedList[editState.index], oldSnap = latestLedgerSim?.sellSnapshots?.[editState.index] || null;
+        const oh = holdings.find(h => isSameTicker(h.ticker, os.ticker));
+        if (c && !os._splitId) c.curPrice = Math.max(0, toNum(c.curPrice) - getSellProceedsUSD(os, tr, oldSnap));
+        if (oh && toNum(os.shares) > 0 && !os._splitId) oh.shares = Number((toNum(oh.shares) + toNum(os.shares)).toFixed(6));
+        if (os._splitId) rec._splitId = os._splitId;
+        realizedList[editState.index] = rec;
+      } else realizedList.push(rec);
+      if (c && !rec._splitId) { c.curPrice = Math.max(0, toNum(c.curPrice) + getSellProceedsUSD(rec, tr)); c.avgPrice = c.curPrice; }
+      const ex = holdings.find(h => isSameTicker(h.ticker, ticker));
+      if (ex && shares > 0 && !rec._splitId) {
+        ex.shares = Math.max(0, Number((toNum(ex.shares) - shares).toFixed(6)));
+        if (ex.shares <= 1e-6 && ex.ticker !== 'CASH') holdings = holdings.filter(h => h !== ex);
+      }
       editState = { type: null, index: null }; closeModal('sellModal'); renderAll(); scheduleCloudAutoSave(); if (activeFullModalType) openFullHistoryModal(activeFullModalType);
     }
+
     function handleDepositSubmit(e) {
       e.preventDefault();
       const type = document.getElementById('depositType').value, curr = document.getElementById('depositCurrency').value, amt = type === 'WITHDRAW' ? -Math.abs(toNum(document.getElementById('depositAmount').value)) : Math.abs(toNum(document.getElementById('depositAmount').value));
@@ -2347,7 +2765,6 @@
       if (c) { c.curPrice = Math.max(0, toNum(c.curPrice) + (curr === 'USD' ? amount : amount / tr)); c.avgPrice = c.curPrice; }
       editState = { type: null, index: null }; closeModal('dividendModal'); renderAll(); scheduleCloudAutoSave(); if (activeFullModalType) openFullHistoryModal(activeFullModalType);
     }
-    /* 🌟 외화 세금 출금(-) / 환급(+) 양방향 제출 및 CASH 자동 가감 🌟 */
     function handleTaxSubmit(e) {
       e.preventDefault();
       const type = document.getElementById('taxType').value === 'REFUND' ? 'REFUND' : 'WITHDRAW';
