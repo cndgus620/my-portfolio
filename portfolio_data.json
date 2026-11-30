@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T13:47:06.041Z",
+  "updatedAt": "2026-11-30T13:49:57.985Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -51,7 +51,7 @@
       "category": "미국주식",
       "ticker": "TQQQ",
       "name": "나스닥 3X",
-      "shares": 110,
+      "shares": 61,
       "avgPrice": 81.75459705075448,
       "curPrice": 76.5,
       "currency": "USD",
@@ -10645,11 +10645,15 @@
       "price": 270
     },
     {
-      "date": "2025-10-28",
+      "date": "2025-10-30",
       "ticker": "TQQQ",
-      "gross": 1326220,
-      "net": 1312252,
-      "note": "🎯 나스닥 3X 2차 익절"
+      "shares": 49,
+      "gross": 2982329,
+      "net": 2982329,
+      "note": "🎯 나스닥 3X 2차 익절",
+      "currency": "USD",
+      "rate": 1433,
+      "price": 120
     },
     {
       "date": "2025-12-22",
