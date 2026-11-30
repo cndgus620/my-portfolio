@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T15:47:15.410Z",
+  "updatedAt": "2026-11-30T15:49:24.397Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -87,6 +87,17 @@
       "shares": 846,
       "avgPrice": 1280,
       "curPrice": 1280,
+      "currency": "KRW",
+      "target": 0,
+      "note": "분할매수"
+    },
+    {
+      "category": "국내주식",
+      "ticker": "삼성증권",
+      "name": "국내주식",
+      "shares": 10,
+      "avgPrice": 135900,
+      "curPrice": 135900,
       "currency": "KRW",
       "target": 0,
       "note": "분할매수"
@@ -10491,6 +10502,17 @@
       "price": 49.39,
       "currency": "USD",
       "rate": 1450.7,
+      "note": "분할매수"
+    },
+    {
+      "date": "2026-05-13",
+      "category": "국내주식",
+      "ticker": "삼성증권",
+      "name": "국내주식",
+      "shares": 10,
+      "price": 135900,
+      "currency": "KRW",
+      "rate": 1,
       "note": "분할매수"
     },
     {
