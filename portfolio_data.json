@@ -1,6 +1,6 @@
 {
   "version": "5.2-suite",
-  "updatedAt": "2026-11-30T11:58:44.650Z",
+  "updatedAt": "2026-11-30T12:02:29.071Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -63,8 +63,8 @@
       "ticker": "CASH",
       "name": "전략 대기 현금",
       "shares": 1,
-      "avgPrice": 1208.166344578727,
-      "curPrice": 1208.166344578727,
+      "avgPrice": 1213.296344578727,
+      "curPrice": 1213.296344578727,
       "currency": "USD",
       "target": 30,
       "note": "💵 예수금 및 CMA-RP 총알"
@@ -10934,6 +10934,16 @@
       "amount": 3249,
       "tax": 0,
       "rate": 1,
+      "note": "배당금 입금"
+    },
+    {
+      "date": "2023-12-29",
+      "ticker": "TQQQ",
+      "name": "나스닥 3X",
+      "currency": "USD",
+      "amount": 5.13,
+      "tax": 0,
+      "rate": 1297.4,
       "note": "배당금 입금"
     }
   ],
