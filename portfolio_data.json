@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T15:19:19.911Z",
+  "updatedAt": "2026-11-30T15:20:00.807Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -84,7 +84,7 @@
       "category": "국내주식",
       "ticker": "삼성전자",
       "name": "005930",
-      "shares": 9,
+      "shares": 5,
       "avgPrice": 61200,
       "curPrice": 61200,
       "currency": "KRW",
@@ -10689,11 +10689,15 @@
       "price": 291
     },
     {
-      "date": "2026-01-08",
-      "ticker": "005930(삼성전자)",
-      "gross": 314060,
-      "net": 314060,
-      "note": "🇰🇷 국내주식 삼성전자 1차 익절"
+      "date": "2026-01-12",
+      "ticker": "삼성전자",
+      "shares": 4,
+      "gross": 315200,
+      "net": 315200,
+      "note": "🇰🇷 국내주식 삼성전자 1차 익절",
+      "currency": "KRW",
+      "rate": 1,
+      "price": 140000
     },
     {
       "date": "2026-04-27",
