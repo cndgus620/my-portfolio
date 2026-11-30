@@ -1,6 +1,6 @@
 {
   "version": "5.3-suite",
-  "updatedAt": "2026-11-30T13:10:19.089Z",
+  "updatedAt": "2026-11-30T13:11:39.152Z",
   "exchangeRate": 1334,
   "holdings": [
     {
@@ -73,7 +73,7 @@
       "category": "미국주식",
       "ticker": "TECL",
       "name": "테크 3X",
-      "shares": 57,
+      "shares": 53,
       "avgPrice": 80.7671794871795,
       "curPrice": 70.86,
       "currency": "USD",
@@ -10577,6 +10577,17 @@
       "currency": "USD",
       "rate": 1337.8,
       "price": 85.4
+    },
+    {
+      "date": "2024-08-21",
+      "ticker": "TECL",
+      "shares": 4,
+      "gross": 32874,
+      "net": 32874,
+      "note": "수익실현",
+      "currency": "USD",
+      "rate": 1332,
+      "price": 89.56
     },
     {
       "date": "2025-08-05",
